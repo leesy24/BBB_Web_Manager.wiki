@@ -2,5 +2,4 @@ https://www.element14.com/community/community/designcenter/single-board-computer
 
 https://wiki.archlinux.org/index.php/lighttpd
 
-http://derekmolloy.ie/beaglebone-cgicc/
-
+https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=345554

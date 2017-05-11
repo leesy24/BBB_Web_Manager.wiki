@@ -32,6 +32,7 @@ Notice	SB_GetIp 와참조
 
 SB_GetGateway()
 - http://www.binarytides.com/get-local-ip-c-linux/
+- http://stackoverflow.com/questions/3288065/getting-gateway-to-use-for-a-given-ip-in-ansi-c
 ```
 Function	Eddy에할당된Gateway 주소를읽어온다.
 Format	Unsigned int SB_SetGeteway(void);

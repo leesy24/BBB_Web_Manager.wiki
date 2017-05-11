@@ -43,6 +43,7 @@ Notice	SB_GetIp 와참조
 ```
 
 SB_AliveTime()
+- http://stackoverflow.com/questions/1540627/what-api-do-i-call-to-get-the-system-uptime
 ```
 Function	Eddy 가기동한시간부터현재까지의동작시간을일,시간,분,초로계산하여반환한다.
 Format	void SB_AliveTime (int *day, int *hour, int *min, int *sec);

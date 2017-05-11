@@ -31,6 +31,7 @@ Notice	SB_GetIp 와참조
 ```
 
 SB_GetGateway()
+- http://stackoverflow.com/questions/548105/default-gateway-in-c-on-linux
 - http://www.binarytides.com/get-local-ip-c-linux/
 - http://stackoverflow.com/questions/3288065/getting-gateway-to-use-for-a-given-ip-in-ansi-c
 ```

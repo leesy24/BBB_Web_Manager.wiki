@@ -3,3 +3,12 @@ https://www.element14.com/community/community/designcenter/single-board-computer
 https://wiki.archlinux.org/index.php/lighttpd
 
 https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=345554
+
+
+```
+debian@beaglebone:/usr/local/www/images$ vi /etc/lighttpd/lighttpd.conf 
+...
+#server.document-root        = "/var/www/html"
+server.document-root        = "/usr/local/www"
+...
+```

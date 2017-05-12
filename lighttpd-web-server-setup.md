@@ -4,6 +4,12 @@ https://wiki.archlinux.org/index.php/lighttpd
 
 https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=345554
 
+```
+debian@beaglebone:/usr/local/www/images$ cat /etc/lighttpd/conf-enabled/10-cgi.conf 
+...
+alias.url += ( "/cgi-bin/" => "/usr/lib/cgi-bin/" )
+...
+```
 
 ```
 debian@beaglebone:/usr/local/www/images$ vi /etc/lighttpd/lighttpd.conf 

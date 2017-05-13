@@ -40,3 +40,4 @@ sudo chmod +x /etc/NetworkManager/dispatcher.d/eth-alias
 
 With that action finished, you simply stop the NetworkManager via the icon in the top panel of the desktop. And then restart it. To verify that the configuration took hold, in a terminal window, just type in "ifconfig" and Enter. You should see the eth0 and eth0:0 interfaces listed in the output text.
 ```
+```

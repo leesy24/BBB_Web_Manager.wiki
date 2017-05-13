@@ -7,6 +7,7 @@ Enjoy!
 * [[BBB] Blame & timed systemd services](%5BBBB%5D-Blame-&-timed-systemd-services)
 * [[BBB] Change linux default serial console to other than ttyO0(UART0)](%5BBBB%5D-Change-linux-default-serial-console-to-other-than-ttyO0(UART0))
 * [[BBB] Debug systemd](%5BBBB%5D-Debug-systemd)
+* [[BBB] Disable USB gadget](%5BBBB%5D-Disable-USB-gadget)
 * [[BBB] Enable serial UART 1~5 ports](%5BBBB%5D-Enable-serial-UART-1~5-ports)
 * [[BBB] Set static IP address on eth0](%5BBBB%5D-Set-static-IP-address-on-eth0)
 * [[BBB] Update SW image to latest of eMMC](%5BBBB%5D-Update-SW-image-to-latest-of-eMMC)

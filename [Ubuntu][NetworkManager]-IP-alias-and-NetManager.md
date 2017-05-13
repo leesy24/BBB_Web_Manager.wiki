@@ -1,5 +1,6 @@
 https://ubuntuforums.org/showthread.php?t=1259634
 
+You will need to modify the /etc/network/interfaces.
 Add the following information. Change the IP address information to meet your needs and save the edits.
 
 ```

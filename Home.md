@@ -14,5 +14,6 @@ Enjoy!
 * [[BBB] PRU sites](%5BBBB%5D-PRU-sites)
 * [[BBB] Remove packages and Disable systemd services](%5BBBB%5D-Remove-packages-and-Disable-systemd-services)
 * [[BBB] Set static IP address on eth0](%5BBBB%5D-Set-static-IP-address-on-eth0)
+* [[BBB] U boot build](%5BBBB%5D-U-boot-build)
 * [[BBB] Update SW image to latest of eMMC](%5BBBB%5D-Update-SW-image-to-latest-of-eMMC)
 

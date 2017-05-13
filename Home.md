@@ -2,6 +2,12 @@ Welcome to the BBB_Web_Manager wiki!
 
 Enjoy!
 
+## Web Manager pages
+* [lighttpd web server setup](lighttpd-web-server-setup)
+* [file create & copy](file-create-&-copy)
+* [SB_APIs](SB_APIs)
+* [CGI using C＋＋ on the BeagleBone (Ggicc)](CGI-using-C＋＋-on-the-BeagleBone-(Ggicc))
+
 ## BeagleBone Black pages
 * [[BBB] Add one more static IP address on eth0](%5BBBB%5D-Add-one-more-static-IP-address-on-eth0)
 * [[BBB] Blame & timed systemd services](%5BBBB%5D-Blame-&-timed-systemd-services)

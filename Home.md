@@ -10,6 +10,7 @@ Enjoy!
 * [[BBB] Disable USB gadget](%5BBBB%5D-Disable-USB-gadget)
 * [[BBB] Disable wpa_supplicant.service of systemd](%5BBBB%5D-Disable-wpa_supplicant.service-of-systemd)
 * [[BBB] Enable serial UART 1~5 ports](%5BBBB%5D-Enable-serial-UART-1~5-ports)
+* [[BBB] PRU sites](%5BBBB%5D-PRU-sites)
 * [[BBB] Set static IP address on eth0](%5BBBB%5D-Set-static-IP-address-on-eth0)
 * [[BBB] Update SW image to latest of eMMC](%5BBBB%5D-Update-SW-image-to-latest-of-eMMC)
 * [[BBB] How to enable ssh root access](%5BBBB%5D-How-to-enable-ssh-root-access)

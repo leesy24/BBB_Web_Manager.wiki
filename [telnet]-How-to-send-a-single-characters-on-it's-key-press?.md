@@ -20,3 +20,6 @@ telnet 접속된 상태에서 mode character로 설정하려면 아래와 같이
 ```
 ^]mode character
 ```
+
+
+cygwin telnet의 경우 .telnetrc가 바로 반영되지 않고 ^]후 "Enter"를 하여야 반영되어 character mode로 동작한다. :(

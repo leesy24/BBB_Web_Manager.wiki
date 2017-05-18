@@ -17,8 +17,7 @@ Description=ser2net
 After=syslog.target
 
 [Service]
-Type=forking
-ExecStart=/usr/local/sbin/ser2net
+ExecStart=/usr/local/sbin/ser2net -n
 
 [Install]
 WantedBy=multi-user.target

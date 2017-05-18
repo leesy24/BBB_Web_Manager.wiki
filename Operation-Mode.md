@@ -1,3 +1,4 @@
+```
 Select the operation protocol, which the serial port would use.
 	Disable
 Choose to use or not use this port.
@@ -22,3 +23,4 @@ Socket number for awaiting connections can be set in ‘Local socket port’ fie
 Once a UDP packet is received to the socket that waits for the connection, the data is transmitted to the serial port. The data input from the serial port is put into UDP packets, which eventually are sent to the client.
 	UDP Client
 When the data is input to the serial port, UDP packets are sent using the preset IP address and the socket number of the server.
+```

@@ -4,10 +4,15 @@ You will need to modify the /etc/network/interfaces.
 Add the following information. Change the IP address information to meet your needs and save the edits.
 
 ```
+auto eth0:0
 iface eth0:0 inet static
-address 192.168.222.215
-netmask 255.255.255.0
-gateway 192.168.222.1
+    address 10.0.10.2
+    netmask 255.255.0.0
+
+auto eth0:1
+iface eth0:1 inet static
+    address 192.168.0.2
+    netmask 255.255.255.0
 ```
 
 Now you will need to add a new startup script so that NetworkManager knows about the new IP configuration.

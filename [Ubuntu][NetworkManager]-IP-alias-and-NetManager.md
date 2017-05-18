@@ -18,7 +18,7 @@ iface eth0:1 inet static
 Now you will need to add a new startup script so that NetworkManager knows about the new IP configuration.
 
 ```
-sudo vi /etc/NetworkManager/dispatcher.d/eth-alias
+$ sudo vi /etc/NetworkManager/dispatcher.d/eth-alias
 ```
 
 Add the following code and save it.
@@ -40,13 +40,13 @@ fi
 Once you finish creating the new script, you will need to make it executable.
 
 ```
-sudo chmod +x /etc/NetworkManager/dispatcher.d/eth-alias
+$ sudo chmod +x /etc/NetworkManager/dispatcher.d/eth-alias
 ```
 
 With that action finished, you simply restart the NetworkManger via below command.
 
 ```
-sudo service network-manager restart
+$ sudo service network-manager restart
 ```
 
 Or, you simply stop the NetworkManager via the icon in the top panel of the desktop. And then restart it.

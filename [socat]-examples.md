@@ -13,6 +13,6 @@
 
 https://www.acmesystems.it/socat
 ```
-socat /dev/ttyS2,b115200,raw,echo=0 TCP:terzo.acmesystems.it:2002
-socat /dev/ttyS4,b115200,raw,echo=0 TCP:terzo.acmesystems.it:2004
+socat /dev/ttyO1,b115200,raw,echo=0 TCP:10.0.10.100:4000
+socat /dev/ttyO2,b115200,raw,echo=0 TCP:10.0.10.100:4000
 ```

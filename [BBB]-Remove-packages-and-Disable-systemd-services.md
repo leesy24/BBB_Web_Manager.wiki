@@ -23,6 +23,14 @@ sudo apt-get autoremove apache2-utils
 sudo apt-get autoremove libegl1-mesa
 sudo apt-get autoremove libglu1-mesa
 sudo apt-get autoremove libglapi-mesa
+sudo apt-get autoremove xserver-common 
+sudo apt-get purge libx11.*
+sudo apt-get purge libqt.*
+sudo apt-get purge x11*
+sudo apt-get autoremove x11-common 
+sudo apt-get autoremove xbitmaps 
+sudo apt-get autoremove xkb-data 
+sudo apt-get autoremove xorg-docs-core 
 ```
 
 ```

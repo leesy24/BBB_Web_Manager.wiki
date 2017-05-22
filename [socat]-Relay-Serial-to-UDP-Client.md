@@ -33,7 +33,7 @@ $ sudo systemctl enable ttyO1_udp-client.service
 $ sudo systemctl start ttyO1_udp-client.service
 ```
 
-## UDP Server example @ Host(10.0.10.0)
+## UDP Server example @ Host(10.0.10.2)
 
 ```
 $ socat -,icanon=0,echo=0 UDP-LISTEN:4000,fork

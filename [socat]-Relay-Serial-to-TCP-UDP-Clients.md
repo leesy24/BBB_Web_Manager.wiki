@@ -16,11 +16,11 @@
 https://www.acmesystems.it/socat
 
 ```
-$ socat /dev/ttyO1,b115200,raw,echo=0,icanon=0 TCP:10.0.10.2:4000,forever
+$ while :; do socat /dev/ttyO1,b115200,raw,echo=0,icanon=0 TCP:10.0.10.2:4000,forever; sleep 0; done
 ```
 or
 ```
-$ socat /dev/ttyO2,b115200,raw,echo=0,icanon=0 TCP:10.0.10.2:4000,forever
+$ while :; do socat /dev/ttyO2,b115200,raw,echo=0,icanon=0 TCP:10.0.10.2:4000,forever; sleep 0; done
 ```
 
 ## TCP Server example

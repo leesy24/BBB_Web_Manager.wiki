@@ -10,11 +10,23 @@
       * Linux_192.168.10.23 ~ $ socat - UDP4-LISTEN:3021
       * BBB_192.168.10.21 ~ $ socat TCP4:localhost:3020 UDP4:192.168.10.22:3021 & socat TCP4:localhost:3020 UDP4:192.168.10.23:3021 &
 ```
-$ cd /lib/systemd/system
-$ sudo vi ttyO1_tcp-client.service
 ## Relay Serial to TCP Client
 
+https://www.acmesystems.it/socat
+
 ```
+$ while :; do socat /dev/ttyO1,b115200,raw,echo=0,icanon=0 TCP:10.0.10.2:4000,forever; sleep 0; done
+```
+or
+```
+$ while :; do socat /dev/ttyO2,b115200,raw,echo=0,icanon=0 TCP:10.0.10.2:4000,forever; sleep 0; done
+```
+
+## systemd service for Relay Serial to TCP Client
+
+```
+$ cd /lib/systemd/system
+$ sudo vi ttyO1_tcp-client.service
 [Unit]
 Description=Relay Serial /dev/ttyO1 to TCP Client
 After=network.target
@@ -33,19 +45,6 @@ WantedBy=multi-user.target
 $ sudo systemctl enable ttyO1_tcp-client.service
 $ sudo systemctl start ttyO1_tcp-client.service
 ```
-
-https://www.acmesystems.it/socat
-
-```
-$ while :; do socat /dev/ttyO1,b115200,raw,echo=0,icanon=0 TCP:10.0.10.2:4000,forever; sleep 0; done
-```
-or
-```
-$ while :; do socat /dev/ttyO2,b115200,raw,echo=0,icanon=0 TCP:10.0.10.2:4000,forever; sleep 0; done
-```
-
-## systemd service for Relay Serial to TCP Client
-
 
 ## TCP Server example
 

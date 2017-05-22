@@ -36,5 +36,5 @@ $ sudo systemctl start ttyO1_udp-client.service
 ## UDP Server example
 
 ```
-$ socat -,echo=0 UDP-LISTEN:4000,fork
+$ socat -,icanon=0,echo=0 UDP-LISTEN:4000,fork
 ```

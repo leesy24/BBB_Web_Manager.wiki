@@ -6,22 +6,22 @@ $ while :; do socat /dev/ttyO1,b115200,raw,echo=0,icanon=0 UDP:10.0.10.2:4000; s
 ```
 or
 ```
-$ while :; do socat /dev/ttyO2,b115200,raw,echo=0,icanon=0 TCP:10.0.10.2:4000; sleep 0; done
+$ while :; do socat /dev/ttyO2,b115200,raw,echo=0,icanon=0 UDP:10.0.10.2:4000; sleep 0; done
 ```
 
 ## systemd service for Relay Serial to UDP Client
 
 ```
 $ cd /lib/systemd/system
-$ sudo vi ttyO1_tcp-client.service
+$ sudo vi ttyO1_udp-client.service
 [Unit]
-Description=Relay Serial /dev/ttyO1 to TCP Client
+Description=Relay Serial /dev/ttyO1 to UDP Client
 After=network.target
 StartLimitIntervalSec=0
 
 [Service]
 Type=simple
-ExecStart=/usr/bin/socat /dev/ttyO1,b115200,raw,echo=0,icanon=0 TCP:10.0.10.2:4000,forever
+ExecStart=/usr/bin/socat /dev/ttyO1,b115200,raw,echo=0,icanon=0 UDP:10.0.10.2:4000
 KillMode=mixed
 RestartSec=1
 Restart=always
@@ -29,12 +29,12 @@ Restart=always
 
 [Install]
 WantedBy=multi-user.target
-$ sudo systemctl enable ttyO1_tcp-client.service
-$ sudo systemctl start ttyO1_tcp-client.service
+$ sudo systemctl enable ttyO1_udp-client.service
+$ sudo systemctl start ttyO1_udp-client.service
 ```
 
 ## UDP Server example
 
 ```
-$ while :; do nc -l 4000; sleep 0; done
+$ while :; do nc -u -l 4000; sleep 0; done
 ```

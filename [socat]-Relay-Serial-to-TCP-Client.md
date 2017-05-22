@@ -37,5 +37,5 @@ $ sudo systemctl start ttyO1_tcp-client.service
 ## TCP Server example
 
 ```
-$ while :; do nc -l 4000; sleep 0; done
+$ while :; do nc -l 4000; echo exited.; sleep 1; done
 ```

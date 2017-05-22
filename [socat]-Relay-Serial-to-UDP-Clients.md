@@ -1,14 +1,12 @@
 
 ## Relay Serial to UDP Client
 
-https://www.acmesystems.it/socat
-
 ```
-$ while :; do socat /dev/ttyO1,b115200,raw,echo=0,icanon=0 TCP:10.0.10.2:4000,forever; sleep 0; done
+$ while :; do socat /dev/ttyO1,b115200,raw,echo=0,icanon=0 UDP:10.0.10.2:4000; sleep 0; done
 ```
 or
 ```
-$ while :; do socat /dev/ttyO2,b115200,raw,echo=0,icanon=0 TCP:10.0.10.2:4000,forever; sleep 0; done
+$ while :; do socat /dev/ttyO2,b115200,raw,echo=0,icanon=0 TCP:10.0.10.2:4000; sleep 0; done
 ```
 
 ## systemd service for Relay Serial to UDP Client

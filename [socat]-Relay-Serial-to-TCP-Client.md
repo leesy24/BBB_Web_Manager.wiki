@@ -37,5 +37,9 @@ $ sudo systemctl start ttyO1_tcp-client.service
 ## TCP Server example
 
 ```
+$ socat -,icanon=0,echo=0 UDP-LISTEN:4000,fork
+```
+or
+```
 $ while :; do nc -l 4000; echo exited.; sleep 1; done
 ```

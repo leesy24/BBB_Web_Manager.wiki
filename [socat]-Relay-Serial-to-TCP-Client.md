@@ -41,5 +41,7 @@ $ socat -,icanon=0,echo=0 UDP-LISTEN:4000,fork
 ```
 or
 ```
+$ stty -echo -icanon min 1 time 0
 $ while :; do nc -l 4000; echo exited.; sleep 1; done
+$ stty echo icanon
 ```

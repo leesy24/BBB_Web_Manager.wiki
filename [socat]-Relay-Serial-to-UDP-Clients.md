@@ -1,0 +1,42 @@
+
+## Relay Serial to UDP Client
+
+https://www.acmesystems.it/socat
+
+```
+$ while :; do socat /dev/ttyO1,b115200,raw,echo=0,icanon=0 TCP:10.0.10.2:4000,forever; sleep 0; done
+```
+or
+```
+$ while :; do socat /dev/ttyO2,b115200,raw,echo=0,icanon=0 TCP:10.0.10.2:4000,forever; sleep 0; done
+```
+
+## systemd service for Relay Serial to UDP Client
+
+```
+$ cd /lib/systemd/system
+$ sudo vi ttyO1_tcp-client.service
+[Unit]
+Description=Relay Serial /dev/ttyO1 to TCP Client
+After=network.target
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/socat /dev/ttyO1,b115200,raw,echo=0,icanon=0 TCP:10.0.10.2:4000,forever
+KillMode=mixed
+RestartSec=1
+Restart=always
+
+
+[Install]
+WantedBy=multi-user.target
+$ sudo systemctl enable ttyO1_tcp-client.service
+$ sudo systemctl start ttyO1_tcp-client.service
+```
+
+## UDP Server example
+
+```
+$ while :; do nc -l 4000; sleep 0; done
+```

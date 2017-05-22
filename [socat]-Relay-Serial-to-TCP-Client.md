@@ -34,10 +34,11 @@ $ sudo systemctl enable ttyO1_tcp-client.service
 $ sudo systemctl start ttyO1_tcp-client.service
 ```
 
-## TCP Server example
+## TCP Server example @ Host(10.0.10.2)
 
 ```
-$ socat -,icanon=0,echo=0 UDP-LISTEN:4000,fork
+$ socat -,icanon=0,echo=0 TCP-LISTEN:4000,fork
+$ socat -,icanon=0,echo=0 TCP-LISTEN:4000,fork,reuseaddr
 ```
 or
 ```

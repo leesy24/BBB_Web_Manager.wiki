@@ -11,7 +11,7 @@
       * BBB_192.168.10.21 ~ $ socat TCP4:localhost:3020 UDP4:192.168.10.22:3021 & socat TCP4:localhost:3020 UDP4:192.168.10.23:3021 &
 ```
 
-## Relay Serial to TCP client
+## Relay Serial to TCP Client
 
 https://www.acmesystems.it/socat
 

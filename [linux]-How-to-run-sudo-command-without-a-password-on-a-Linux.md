@@ -1,7 +1,7 @@
 https://www.cyberciti.biz/faq/linux-unix-running-sudo-command-without-a-password/
 
 ```
-$ sudo vi /etc/sudors
+$ sudo vi /etc/sudoers
 ```
 ```
 ...

@@ -12,6 +12,14 @@ $ sudo apt-get install lighttpd
 $ sudo lighty-enable-mod cgi
 ...
 ```
+```
+$ sudo systemctl restart lighttpd.service
+...
+```
+or
+```
+$ sudo service lighttpd restart
+```
 
 ```
 debian@beaglebone:/usr/local/www/images$ cat /etc/lighttpd/conf-enabled/10-cgi.conf 

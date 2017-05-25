@@ -28,6 +28,8 @@ compare_minor="4"
 ### 2. Modify /etc/network/interfaces
 
 ```
+$ sudo vi /etc/network/interfaces
+...
 # Comment out below lines
 #iface usb0 inet static
 #    address 192.168.7.2

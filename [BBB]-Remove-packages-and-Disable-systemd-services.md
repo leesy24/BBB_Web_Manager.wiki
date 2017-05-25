@@ -8,12 +8,8 @@ sudo apt-get autoremove ppp
 sudo apt-get autoremove alsa-utils 
 sudo apt-get autoremove wpasupplicant 
 sudo apt-get autoremove bb-wl18xx-firmware 
-sudo apt-get autoremove bonescript 
-sudo apt-get autoremove bone101 
-sudo apt-get autoremove c9-core-installer 
-sudo apt-get autoremove bb-node-red-installer 
-sudo apt-get autoremove libasound2
-sudo apt-get autoremove libasound2-data 
+sudo apt-get autoremove bonescript bone101 c9-core-installer bb-node-red-installer 
+sudo apt-get autoremove libasound2 libasound2-data 
 sudo apt-get autoremove libgraphite2-3 
 sudo apt-get autoremove keyboard-configuration 
 sudo apt-get autoremove ti-wlconf 

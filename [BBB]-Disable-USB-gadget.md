@@ -1,6 +1,8 @@
 ### 1. Modify /opt/scripts/boot/am335x_evm.sh
 
 ```
+$ sudo vi /opt/scripts/boot/am335x_evm.sh
+...
 unset usb0 usb1
 # Add this line
 unset dnsmasq_usb0_usb1

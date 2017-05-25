@@ -1,6 +1,7 @@
 ```
+sudo apt-get autoremove avahi*
 sudo apt-get autoremove lightdm
-sudo apt-get autoremove apache2 apache2-bin apache2-data apache2-utils
+sudo apt-get autoremove apache2*
 sudo apt-get autoremove hdparm
 sudo apt-get autoremove hostapd
 sudo apt-get autoremove haveged

@@ -13,8 +13,7 @@ sudo apt-get autoremove libasound2 libasound2-data
 sudo apt-get autoremove libgraphite2-3 
 sudo apt-get autoremove keyboard-configuration 
 sudo apt-get autoremove ti-wlconf 
-sudo apt-get autoremove cpufrequtils 
-sudo apt-get autoremove libcpufreq0 
+sudo apt-get autoremove libcpufreq0 cpufrequtils 
 sudo apt-get autoremove apache2-utils
 sudo apt-get autoremove libegl1-mesa
 sudo apt-get autoremove libglu1-mesa

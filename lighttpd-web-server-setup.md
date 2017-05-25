@@ -8,6 +8,7 @@ https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=345554
 $ sudo apt-get update
 ...
 $ sudo apt-get install lighttpd
+...
 ```
 
 ```

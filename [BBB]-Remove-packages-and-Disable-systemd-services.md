@@ -1,4 +1,7 @@
 ```
+sudo apt-get autoremove connman*
+sudo apt-get autoremove at
+sudo apt-get autoremove bluetooth*
 sudo apt-get autoremove avahi*
 sudo apt-get autoremove lightdm
 sudo apt-get autoremove apache2*

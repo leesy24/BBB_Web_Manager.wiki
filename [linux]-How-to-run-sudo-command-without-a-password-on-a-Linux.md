@@ -6,7 +6,7 @@ $ sudo vi /etc/sudoers
 ```
 ...
 #includedir /etc/sudoers.d
-debian  ALL=(ALL) NOPASSWD:ALL
+debian ALL=(ALL) NOPASSWD:ALL
 ```
 ```
 :w!

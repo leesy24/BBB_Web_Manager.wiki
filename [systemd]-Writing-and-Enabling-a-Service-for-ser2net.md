@@ -55,7 +55,7 @@ Alias=ser2net_ttyO2.service
 Example of ser2net_ttyO1.conf and ser2net_ttyO2.conf
 ```
 $ cat /usr/local/sbin/ser2net_ttyO1.conf
-ipv4,4001:raw:0:/dev/ttyO1:115200 NONE 1STOPBIT 8DATABITS max-connections=10
+ipv4,tcp,4001:raw:0:/dev/ttyO1:115200 NONE 1STOPBIT 8DATABITS max-connections=10
 $ cat /usr/local/sbin/ser2net_ttyO2.conf
-ipv4,4002:raw:0:/dev/ttyO2:115200 NONE 1STOPBIT 8DATABITS max-connections=10
+ipv4,tcp,4002:raw:0:/dev/ttyO2:115200 NONE 1STOPBIT 8DATABITS max-connections=10
 ```

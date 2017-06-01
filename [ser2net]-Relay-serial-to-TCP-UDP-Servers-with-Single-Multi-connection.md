@@ -29,3 +29,11 @@ $ cat ser2net_ttyO1_udp_multi.conf
 ipv4,udp,4001:raw:0:/dev/ttyO1:115200 NONE 1STOPBIT 8DATABITS max-connections=10
 $ ser2net -n -c ser2net_ttyO1_udp_multi.conf
 ```
+
+
+TCP Client example
+```
+$ socat -,icanon=0,echo=0 TCP:10.0.10.2:4001
+$ socat -,icanon=0,echo=0 TCP:192.168.10.19:4001
+$ socat -,icanon=0,echo=0 TCP:192.168.10.19:4002
+```

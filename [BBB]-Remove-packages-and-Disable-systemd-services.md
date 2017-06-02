@@ -1,34 +1,34 @@
 ```
-sudo apt-get autoremove connman*
-sudo apt-get autoremove at
-sudo apt-get autoremove bluetooth* bluez*
-sudo apt-get autoremove avahi*
-sudo apt-get autoremove lightdm
-sudo apt-get autoremove apache2*
-sudo apt-get autoremove hdparm
-sudo apt-get autoremove hostapd
-sudo apt-get autoremove haveged
-sudo apt-get autoremove ppp 
-sudo apt-get autoremove alsa-utils 
-sudo apt-get autoremove wpasupplicant 
-sudo apt-get autoremove bb-wl18xx-firmware 
-sudo apt-get autoremove bonescript bone101 c9-core-installer bb-node-red-installer 
-sudo apt-get autoremove libasound2 libasound2-data 
-sudo apt-get autoremove libgraphite2-3 
-sudo apt-get autoremove keyboard-configuration 
-sudo apt-get autoremove ti-wlconf 
-sudo apt-get autoremove libcpufreq0 cpufrequtils 
-sudo apt-get autoremove libegl1-mesa
-sudo apt-get autoremove libglu1-mesa
-sudo apt-get autoremove libglapi-mesa
-sudo apt-get autoremove xserver-common 
-sudo apt-get autoremove libx11.*
-sudo apt-get autoremove libqt.*
-sudo apt-get autoremove x11*
-sudo apt-get autoremove x11-common 
-sudo apt-get autoremove xbitmaps 
-sudo apt-get autoremove xkb-data 
-sudo apt-get autoremove xorg-docs-core 
+sudo apt-get purge connman*
+sudo apt-get purge at
+sudo apt-get purge bluetooth* bluez*
+sudo apt-get purge avahi*
+sudo apt-get purge lightdm
+sudo apt-get purge apache2*
+sudo apt-get purge hdparm
+sudo apt-get purge hostapd
+sudo apt-get purge haveged
+sudo apt-get purge ppp 
+sudo apt-get purge alsa-utils 
+sudo apt-get purge wpasupplicant 
+sudo apt-get purge bb-wl18xx-firmware 
+sudo apt-get purge bonescript bone101 c9-core-installer bb-node-red-installer 
+sudo apt-get purge libasound2 libasound2-data 
+sudo apt-get purge libgraphite2-3 
+sudo apt-get purge keyboard-configuration 
+sudo apt-get purge ti-wlconf 
+sudo apt-get purge libcpufreq0 cpufrequtils 
+sudo apt-get purge libegl1-mesa
+sudo apt-get purge libglu1-mesa
+sudo apt-get purge libglapi-mesa
+sudo apt-get purge xserver-common 
+sudo apt-get purge libx11.*
+sudo apt-get purge libqt.*
+sudo apt-get purge x11*
+sudo apt-get purge  x11-common 
+sudo apt-get purge  xbitmaps 
+sudo apt-get purge xkb-data 
+sudo apt-get purge xorg-docs-core 
 ```
 
 ```

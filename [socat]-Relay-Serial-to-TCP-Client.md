@@ -21,7 +21,6 @@ After=network.target
 StartLimitIntervalSec=0
 
 [Service]
-Type=simple
 ExecStart=/usr/bin/socat /dev/ttyO1,b115200,raw,echo=0,icanon=0 TCP:10.0.10.2:4000,forever
 KillMode=mixed
 RestartSec=1

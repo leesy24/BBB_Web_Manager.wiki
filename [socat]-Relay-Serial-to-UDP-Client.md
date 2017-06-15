@@ -39,3 +39,13 @@ $ sudo systemctl start ttyO1_udp-client.service
 ```
 $ socat -,icanon=0,echo=0 UDP-LISTEN:4001,fork
 ```
+or
+```
+$ socat -,icanon=0,echo=0 UDP-LISTEN:4001,fork,reuseaddr
+```
+or
+```
+$ stty -echo -icanon min 1 time 0
+$ while :; do nc -u -l 4001; echo exited.; sleep 1; done
+$ stty echo icanon
+```

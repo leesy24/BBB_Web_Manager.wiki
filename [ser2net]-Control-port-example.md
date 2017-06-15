@@ -61,6 +61,16 @@ Port name              Type   Timeout Remote address         Device             
 ipv4,tcp,4001          raw          0 10.0.10.2,32839        /dev/ttyO1             waiting input  waiting input          6        12        12        12 115200 1STOPBIT 8DATABITS NONE RTSHI DTRHI 
 -> 
 ```
+or config with UDP Server
+```
+debian@beaglebone:~$ telnet localhost 64001
+Trying ::1...
+Connected to localhost.
+Escape character is '^]'.
+-> showshortport
+Port name              Type   Timeout Remote address         Device                 TCP to device  Device to TCP     TCP in   TCP out    Dev in   Dev out State
+ipv4,udp,4001          raw          0 *err*,ai_family not supported/dev/ttyO1             unconnected    unconnected            0         0         0         0 115200 1STOPBIT 8DATABITS NONE
+```
 Will not work by nc(netcat). I don't know why?
 
 ### Monitor all the input from serial port.
@@ -71,6 +81,11 @@ Connected to localhost.
 Escape character is '^]'.
 -> monitor term ipv4,tcp,4001
 ```
+or config for UDP server
+```
+-> monitor term ipv4,udp,4001
+```
+
 ### Monitor all the input from network.
 ```
 $ telnet localhost 64001
@@ -78,4 +93,8 @@ Trying ::1...
 Connected to localhost.
 Escape character is '^]'.
 -> monitor tcp ipv4,tcp,4001
+```
+or config for UDP server
+```
+-> monitor tcp ipv4,udp,4001
 ```

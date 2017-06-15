@@ -4,7 +4,7 @@
 
 ```
 $ cat ser2net_ttyO1_udp_server_multi.conf
-ipv4,udp,4001:raw:0:/dev/ttyO1:115200 NONE 1STOPBIT 8DATABITS max-connections=10
+ipv4,udp,4001:raw:0:/dev/ttyO1:115200 NONE 1STOPBIT 8DATABITS max-connections=10 remaddr=ipv4,udp,localhost,0
 $ ser2net -p localhost,64001 -n -c ser2net_ttyO1_udp_server_multi.conf
 ```
 

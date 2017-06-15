@@ -33,7 +33,7 @@ $ ser2net -n -c ser2net_ttyO1_udp_multi.conf
 ```
 
 
-### TCP Client example @ Host
+## TCP Client example @ Host
 ```
 $ socat -,icanon=0,echo=0 TCP:10.0.10.0:4001
 ```
@@ -42,7 +42,7 @@ or
 $ socat -,icanon=0,echo=0 TCP:10.0.10.0:4002
 ```
 
-### UDP Client example
+## UDP Client example @ Host
 ```
 $ socat -,icanon=0,echo=0 UDP:10.0.10.0:4001
 ```

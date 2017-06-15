@@ -1,0 +1,29 @@
+## Relay Serial to TCP Client
+
+### First, Relay Serial to UDP Server by ser2net
+
+```
+$ cat ser2net_ttyO1_udp_server_multi.conf
+ipv4,udp,4001:raw:0:/dev/ttyO1:115200 NONE 1STOPBIT 8DATABITS max-connections=10
+$ ser2net -p 64001 -n -c ser2net_ttyO1_udp_server_multi.conf
+```
+
+### Second, Relay UDP Client to TCP Client by socat
+
+```
+$ while :; do socat UDP:localhost:4001 TCP:10.0.10.2:4001,forever; sleep 0; done
+```
+
+
+## TCP Server example @ Host(10.0.10.2)
+
+```
+$ socat -,icanon=0,echo=0 TCP-LISTEN:4001,fork
+$ socat -,icanon=0,echo=0 TCP-LISTEN:4001,fork,reuseaddr
+```
+or
+```
+$ stty -echo -icanon min 1 time 0
+$ while :; do nc -l 4001; echo exited.; sleep 1; done
+$ stty echo icanon
+```

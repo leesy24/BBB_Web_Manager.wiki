@@ -15,11 +15,44 @@ $ while :; do socat UDP:localhost:4001 TCP:10.0.10.2:4001,forever; sleep 0; done
 ```
 
 
-## TCP Server example @ Host(10.0.10.2)
+### TCP Server example @ Host(10.0.10.2)
 
 ```
 $ socat -,icanon=0,echo=0 TCP-LISTEN:4001,fork
 $ socat -,icanon=0,echo=0 TCP-LISTEN:4001,fork,reuseaddr
+```
+or
+```
+$ stty -echo -icanon min 1 time 0
+$ while :; do nc -l 4001; echo exited.; sleep 1; done
+$ stty echo icanon
+```
+
+## Relay Serial to UDP Client @ Target
+
+### First, Relay Serial to TCP Server by ser2net
+
+```
+$ cat ser2net_ttyO1_tcp_server_multi.conf
+ipv4,tcp,4001:raw:0:/dev/ttyO1:115200 NONE 1STOPBIT 8DATABITS max-connections=10
+$ ser2net -p 64001 -n -c ser2net_ttyO1_tcp_server_multi.conf
+```
+
+### Second, Relay TCP Client to UDP Client by socat
+
+```
+$ while :; do socat TCP:localhost:4001 UDP:10.0.10.2:4001; sleep 0; done
+```
+
+
+### UDP Server example @ Host(10.0.10.2)
+
+```
+$ socat -,icanon=0,echo=0 UDP-LISTEN:4001,fork
+```
+or
+```
+$ socat -,icanon=0,echo=0 UDP-LISTEN:4001,fork,reuseaddr
 ```
 or
 ```

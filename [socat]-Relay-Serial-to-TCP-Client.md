@@ -4,11 +4,11 @@ https://www.acmesystems.it/socat
 
 for ttyO1...
 ```
-$ while :; do socat /dev/ttyO1,b115200,raw,echo=0,icanon=0 TCP:10.0.10.2:4000,forever; sleep 0; done
+$ while :; do socat /dev/ttyO1,b115200,raw,echo=0,icanon=0 TCP:10.0.10.2:4001,forever; sleep 0; done
 ```
 or for ttyO2...
 ```
-$ while :; do socat /dev/ttyO2,b115200,raw,echo=0,icanon=0 TCP:10.0.10.2:4000,forever; sleep 0; done
+$ while :; do socat /dev/ttyO2,b115200,raw,echo=0,icanon=0 TCP:10.0.10.2:4002,forever; sleep 0; done
 ```
 
 ## systemd service for Relay Serial to TCP Client
@@ -22,7 +22,7 @@ After=network.target
 StartLimitIntervalSec=0
 
 [Service]
-ExecStart=/usr/bin/socat /dev/ttyO1,b115200,raw,echo=0,icanon=0 TCP:10.0.10.2:4000,forever
+ExecStart=/usr/bin/socat /dev/ttyO1,b115200,raw,echo=0,icanon=0 TCP:10.0.10.2:4001,forever
 KillMode=mixed
 RestartSec=1
 Restart=always
@@ -37,12 +37,12 @@ $ sudo systemctl start ttyO1_tcp-client.service
 ## TCP Server example @ Host(10.0.10.2)
 
 ```
-$ socat -,icanon=0,echo=0 TCP-LISTEN:4000,fork
-$ socat -,icanon=0,echo=0 TCP-LISTEN:4000,fork,reuseaddr
+$ socat -,icanon=0,echo=0 TCP-LISTEN:4001,fork
+$ socat -,icanon=0,echo=0 TCP-LISTEN:4001,fork,reuseaddr
 ```
 or
 ```
 $ stty -echo -icanon min 1 time 0
-$ while :; do nc -l 4000; echo exited.; sleep 1; done
+$ while :; do nc -l 4001; echo exited.; sleep 1; done
 $ stty echo icanon
 ```

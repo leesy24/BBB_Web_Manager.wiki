@@ -5,7 +5,7 @@
 ```
 $ cat ser2net_ttyO1_tcp_single.conf
 ipv4,tcp,4001:raw:0:/dev/ttyO1:115200 NONE 1STOPBIT 8DATABITS max-connections=1
-$ ser2net -n -c ser2net_ttyO1_tcp_single.conf
+$ ser2net -p localhost,64001 -n -c ser2net_ttyO1_tcp_single.conf
 ```
 
 ### Relay Serial to TCP Server with Multi-Connection
@@ -32,7 +32,7 @@ $ socat -,icanon=0,echo=0 TCP:10.0.10.0:4002
 ```
 $ cat ser2net_ttyO1_udp_single.conf
 ipv4,udp,4001:raw:0:/dev/ttyO1:115200 NONE 1STOPBIT 8DATABITS max-connections=1
-$ ser2net -n -c ser2net_ttyO1_udp_single.conf
+$ ser2net -p localhost,64001 -n -c ser2net_ttyO1_udp_single.conf
 ```
 
 ### Relay Serial to UDP Server with Multi-Connection

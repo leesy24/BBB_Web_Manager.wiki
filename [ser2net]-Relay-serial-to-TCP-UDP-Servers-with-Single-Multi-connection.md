@@ -37,3 +37,10 @@ $ socat -,icanon=0,echo=0 TCP:10.0.10.2:4001
 $ socat -,icanon=0,echo=0 TCP:192.168.10.19:4001
 $ socat -,icanon=0,echo=0 TCP:192.168.10.19:4002
 ```
+
+### UDP Client example
+```
+$ socat -,icanon=0,echo=0 UDP:10.0.10.2:4001
+$ socat -,icanon=0,echo=0 UDP:192.168.10.19:4001
+$ socat -,icanon=0,echo=0 UDP:192.168.10.19:4002
+```

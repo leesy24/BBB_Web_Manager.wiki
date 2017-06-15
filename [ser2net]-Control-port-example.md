@@ -69,7 +69,8 @@ Connected to localhost.
 Escape character is '^]'.
 -> showshortport
 Port name              Type   Timeout Remote address         Device                 TCP to device  Device to TCP     TCP in   TCP out    Dev in   Dev out State
-ipv4,udp,4001          raw          0 *err*,ai_family not supported/dev/ttyO1             unconnected    unconnected            0         0         0         0 115200 1STOPBIT 8DATABITS NONE
+ipv4,udp,4001          raw          0 10.0.10.0,34202        /dev/ttyO1             waiting input  waiting input          6         6         6        12 115200 1STOPBIT 8DATABITS NONE RTSHI DTRHI 
+-> 
 ```
 Will not work by nc(netcat). I don't know why?
 

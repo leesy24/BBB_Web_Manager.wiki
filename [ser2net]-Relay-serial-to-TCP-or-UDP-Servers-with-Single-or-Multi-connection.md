@@ -16,6 +16,17 @@ ipv4,tcp,4001:raw:0:/dev/ttyO1:115200 NONE 1STOPBIT 8DATABITS max-connections=10
 $ ser2net -n -c ser2net_ttyO1_tcp_multi.conf
 ```
 
+### TCP Client example @ Host
+```
+$ socat -,icanon=0,echo=0 TCP:10.0.10.0:4001
+```
+or
+```
+$ socat -,icanon=0,echo=0 TCP:10.0.10.0:4002
+```
+
+## Relay Serial to UDP Server @ Target(10.0.10.0)
+
 ### Relay Serial to UDP Server with Single-Connection
 
 ```
@@ -32,17 +43,7 @@ ipv4,udp,4001:raw:0:/dev/ttyO1:115200 NONE 1STOPBIT 8DATABITS max-connections=10
 $ ser2net -n -c ser2net_ttyO1_udp_multi.conf
 ```
 
-
-## TCP Client example @ Host
-```
-$ socat -,icanon=0,echo=0 TCP:10.0.10.0:4001
-```
-or
-```
-$ socat -,icanon=0,echo=0 TCP:10.0.10.0:4002
-```
-
-## UDP Client example @ Host
+### UDP Client example @ Host
 ```
 $ socat -,icanon=0,echo=0 UDP:10.0.10.0:4001
 ```

@@ -8,7 +8,7 @@ $ while :; do socat /dev/ttyO1,b115200,raw,echo=0,icanon=0 TCP:10.0.10.2:4001,fo
 ```
 or for ttyO2...
 ```
-$ while :; do socat /dev/ttyO2,b115200,raw,echo=0,icanon=0 TCP:10.0.10.2:4002,forever; sleep 0; done
+$ while :; do socat /dev/ttyO2,b115200,raw,echo=0,icanon=0 TCP:10.0.10.2:4001,forever; sleep 0; done
 ```
 
 ## systemd service for Relay Serial to TCP Client

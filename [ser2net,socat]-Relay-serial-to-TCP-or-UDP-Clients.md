@@ -19,6 +19,9 @@ $ while :; do socat UDP:localhost:4001 TCP:10.0.10.2:4001,forever; sleep 0; done
 
 ```
 $ socat -,icanon=0,echo=0 TCP-LISTEN:4001,fork
+```
+or
+```
 $ socat -,icanon=0,echo=0 TCP-LISTEN:4001,fork,reuseaddr
 ```
 or

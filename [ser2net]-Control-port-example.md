@@ -64,10 +64,6 @@ ipv4,tcp,4001          raw          0 10.0.10.2,32839        /dev/ttyO1         
 ```
 #### or Configured to UDP Server by ser2net.conf
 ```
-debian@beaglebone:~$ telnet localhost 64001
-Trying ::1...
-Connected to localhost.
-Escape character is '^]'.
 -> showshortport
 Port name              Type   Timeout Remote address         Device                 TCP to device  Device to TCP     TCP in   TCP out    Dev in   Dev out State
 ipv4,udp,4001          raw          0 10.0.10.0,34202        /dev/ttyO1             waiting input  waiting input          6         6         6        12 115200 1STOPBIT 8DATABITS NONE RTSHI DTRHI 

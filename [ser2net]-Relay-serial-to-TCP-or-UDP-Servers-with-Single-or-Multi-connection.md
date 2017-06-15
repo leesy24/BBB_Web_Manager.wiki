@@ -13,7 +13,7 @@ $ ser2net -p localhost,64001 -n -c ser2net_ttyO1_tcp_single.conf
 ```
 $ cat ser2net_ttyO1_tcp_multi.conf
 ipv4,tcp,4001:raw:0:/dev/ttyO1:115200 NONE 1STOPBIT 8DATABITS max-connections=10
-$ ser2net -n -c ser2net_ttyO1_tcp_multi.conf
+$ ser2net -p localhost,64001 -n -c ser2net_ttyO1_tcp_multi.conf
 ```
 
 ### TCP Client example @ Host
@@ -40,7 +40,7 @@ $ ser2net -p localhost,64001 -n -c ser2net_ttyO1_udp_single.conf
 ```
 $ cat ser2net_ttyO1_udp_multi.conf
 ipv4,udp,4001:raw:0:/dev/ttyO1:115200 NONE 1STOPBIT 8DATABITS max-connections=10
-$ ser2net -n -c ser2net_ttyO1_udp_multi.conf
+$ ser2net -p localhost,64001 -n -c ser2net_ttyO1_udp_multi.conf
 ```
 
 ### UDP Client example @ Host

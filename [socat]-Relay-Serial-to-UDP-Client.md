@@ -3,11 +3,11 @@
 
 for ttyO1...
 ```
-$ while :; do socat /dev/ttyO1,b115200,raw,echo=0,icanon=0 UDP:10.0.10.2:4000; sleep 0; done
+$ while :; do socat /dev/ttyO1,b115200,raw,echo=0,icanon=0 UDP:10.0.10.2:4001; sleep 0; done
 ```
 or for ttyO2...
 ```
-$ while :; do socat /dev/ttyO2,b115200,raw,echo=0,icanon=0 UDP:10.0.10.2:4000; sleep 0; done
+$ while :; do socat /dev/ttyO2,b115200,raw,echo=0,icanon=0 UDP:10.0.10.2:4001; sleep 0; done
 ```
 
 ## systemd service for Relay Serial to UDP Client
@@ -22,7 +22,7 @@ StartLimitIntervalSec=0
 
 [Service]
 Type=simple
-ExecStart=/usr/bin/socat /dev/ttyO1,b115200,raw,echo=0,icanon=0 UDP:10.0.10.2:4000
+ExecStart=/usr/bin/socat /dev/ttyO1,b115200,raw,echo=0,icanon=0 UDP:10.0.10.2:4001
 KillMode=mixed
 RestartSec=1
 Restart=always
@@ -37,5 +37,5 @@ $ sudo systemctl start ttyO1_udp-client.service
 ## UDP Server example @ Host(10.0.10.2)
 
 ```
-$ socat -,icanon=0,echo=0 UDP-LISTEN:4000,fork
+$ socat -,icanon=0,echo=0 UDP-LISTEN:4001,fork
 ```

@@ -57,6 +57,6 @@ $ socat -,icanon=0,echo=0 UDP-LISTEN:4001,fork,reuseaddr
 or
 ```
 $ stty -echo -icanon min 1 time 0
-$ while :; do nc -l 4001; echo exited.; sleep 1; done
+$ while :; do nc -u -l 4001; echo exited.; sleep 1; done
 $ stty echo icanon
 ```

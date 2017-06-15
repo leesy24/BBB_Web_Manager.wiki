@@ -38,6 +38,9 @@ $ sudo systemctl start ttyO1_tcp-client.service
 
 ```
 $ socat -,icanon=0,echo=0 TCP-LISTEN:4001,fork
+```
+or
+```
 $ socat -,icanon=0,echo=0 TCP-LISTEN:4001,fork,reuseaddr
 ```
 or

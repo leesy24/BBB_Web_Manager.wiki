@@ -34,15 +34,33 @@ $ ser2net -n -c ser2net_ttyO1_udp_multi.conf
 ### TCP Client example
 ```
 $ socat -,icanon=0,echo=0 TCP:10.0.10.2:4001
+```
+or
+```
 $ socat -,icanon=0,echo=0 TCP:192.168.10.19:4001
+```
+or
+```
 $ socat -,icanon=0,echo=0 TCP:10.0.10.2:4002
+```
+or
+```
 $ socat -,icanon=0,echo=0 TCP:192.168.10.19:4002
 ```
 
 ### UDP Client example
 ```
 $ socat -,icanon=0,echo=0 UDP:10.0.10.2:4001
+```
+or
+```
 $ socat -,icanon=0,echo=0 UDP:192.168.10.19:4001
+```
+or
+```
 $ socat -,icanon=0,echo=0 UDP:10.0.10.2:4002
+```
+or
+```
 $ socat -,icanon=0,echo=0 UDP:192.168.10.19:4002
 ```

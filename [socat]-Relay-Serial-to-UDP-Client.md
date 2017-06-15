@@ -1,10 +1,11 @@
 
 ## Relay Serial to UDP Client
 
+for ttyO1...
 ```
 $ while :; do socat /dev/ttyO1,b115200,raw,echo=0,icanon=0 UDP:10.0.10.2:4000; sleep 0; done
 ```
-or
+or for ttyO2...
 ```
 $ while :; do socat /dev/ttyO2,b115200,raw,echo=0,icanon=0 UDP:10.0.10.2:4000; sleep 0; done
 ```

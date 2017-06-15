@@ -61,3 +61,20 @@ ipv4,tcp,4001          raw          0 10.0.10.2,32839        /dev/ttyO1         
 -> 
 ```
 Will not work by nc(netcat). I don't know why?
+
+### Monitor all the input from serial port.
+```
+$ telnet localhost 64001
+Trying ::1...
+Connected to localhost.
+Escape character is '^]'.
+-> monitor term ipv4,tcp,4001
+```
+### Monitor all the input from network.
+```
+$ telnet localhost 64001
+Trying ::1...
+Connected to localhost.
+Escape character is '^]'.
+-> monitor tcp ipv4,tcp,4001
+```

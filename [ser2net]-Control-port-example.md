@@ -1,4 +1,5 @@
-Run ser2net with option "-p localhost,64001". this run ser2net with control port accept ip is localhost(ex. 127.0.0.1) and port is 64001.
+### Run ser2net with option "-p localhost,64001".
+ this run ser2net with control port accept ip is localhost(ex. 127.0.0.1) and port is 64001.
 ```
 $ ser2net -p localhost,64001
 ```
@@ -10,7 +11,7 @@ $ ser2net -p 64001
 
 Done the control port config of ser2net.
 
-Run telnet with target ip and port.
+### Run telnet with target ip and port.
 ```
 $ telnet localhost 64001
 Trying ::1...

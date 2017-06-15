@@ -55,6 +55,9 @@ setportenable <tcp port> <enable state> - Sets the port operation state.
          rawlp - The port is up and the input is transferred to dev
          telnet - The port is up and the telnet negotiation protocol
                   runs on the port.
+-> showshortport
+Port name              Type   Timeout Remote address         Device                 TCP to device  Device to TCP     TCP in   TCP out    Dev in   Dev out State
+ipv4,tcp,4001          raw          0 10.0.10.2,32839        /dev/ttyO1             waiting input  waiting input          6        12        12        12 115200 1STOPBIT 8DATABITS NONE RTSHI DTRHI 
 -> 
 ```
 Will not work by nc(netcat). I don't know why?

@@ -74,10 +74,6 @@ Will not work by nc(netcat). I don't know why?
 ### Monitor all the input from serial port.
 #### Configured to TCP Server by ser2net.conf
 ```
-$ telnet localhost 64001
-Trying ::1...
-Connected to localhost.
-Escape character is '^]'.
 -> monitor term ipv4,tcp,4001
 ```
 #### or Configured to UDP Server by ser2net.conf
@@ -88,10 +84,6 @@ Escape character is '^]'.
 ### Monitor all the input from network.
 #### Configured to TCP Server by ser2net.conf
 ```
-$ telnet localhost 64001
-Trying ::1...
-Connected to localhost.
-Escape character is '^]'.
 -> monitor tcp ipv4,tcp,4001
 ```
 #### or Configured to UDP Server by ser2net.conf

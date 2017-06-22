@@ -14,13 +14,13 @@ $ ser2net -p localhost,64001 -n -c ser2net_ttyO1.conf
 $ while :; do socat UDP:localhost:4001 TCP:10.0.10.2:4001,forever; sleep 0; done
 ```
 
-### Config systemd service for Relay Serial to TCP Server
+### Config systemd service for Relay Serial to UDP Server
 
 ```
 $ cd /lib/systemd/system
 $ sudo vi ttyO1.service
 [Unit]
-Description=Relay Serial /dev/ttyO1 to TCP Server
+Description=Relay Serial /dev/ttyO1 to UDP Server
 After=syslog.target
 
 [Service]
@@ -66,6 +66,25 @@ $ ser2net -p localhost,64001 -n -c ser2net_ttyO1.conf
 $ while :; do socat TCP:localhost:4001 UDP:10.0.10.2:4001; sleep 0; done
 ```
 
+### Config systemd service for Relay Serial to TCP Server
+
+```
+$ cd /lib/systemd/system
+$ sudo vi ttyO1.service
+[Unit]
+Description=Relay Serial /dev/ttyO1 to TCP Server
+After=syslog.target
+
+[Service]
+ExecStart=/usr/local/sbin/ser2net -p localhost,64001 -n -c ser2net_ttyO1.conf
+
+[Install]
+WantedBy=multi-user.target
+Alias=ttyO1.service
+
+$ sudo systemctl enable ttyO1.service
+$ sudo systemctl start ttyO1.service
+```
 
 ### UDP Server example @ Host(10.0.10.2)
 

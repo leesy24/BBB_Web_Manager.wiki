@@ -20,7 +20,7 @@ $ while :; do socat UDP:localhost:4001 TCP:10.0.10.2:4001,forever; sleep 0; done
 $ cd /lib/systemd/system
 $ sudo vi ttyO1.service
 [Unit]
-Description=Relay Serial /dev/ttyO1 to UDP Server
+Description=Relay Serial /dev/ttyO1 to UDP Server for localhost
 After=syslog.target
 
 [Service]
@@ -72,7 +72,7 @@ $ while :; do socat TCP:localhost:4001 UDP:10.0.10.2:4001; sleep 0; done
 $ cd /lib/systemd/system
 $ sudo vi ttyO1.service
 [Unit]
-Description=Relay Serial /dev/ttyO1 to TCP Server
+Description=Relay Serial /dev/ttyO1 to TCP Server for localhost
 After=syslog.target
 
 [Service]

@@ -26,7 +26,7 @@ Description=Relay Serial /dev/ttyO1 to TCP Server
 After=syslog.target
 
 [Service]
-ExecStart=/usr/local/sbin/ser2net -n -c ser2net_ttyO1.conf
+ExecStart=/usr/local/sbin/ser2net -p localhost,64001 -n -c ser2net_ttyO1.conf
 
 [Install]
 WantedBy=multi-user.target

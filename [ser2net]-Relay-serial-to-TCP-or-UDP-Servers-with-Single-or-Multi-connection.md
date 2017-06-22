@@ -3,17 +3,37 @@
 ### Relay Serial to TCP Server with Single-Connection
 
 ```
-$ cat ser2net_ttyO1_tcp_single.conf
+$ cat ser2net_ttyO1.conf
 ipv4,tcp,4001:raw:0:/dev/ttyO1:115200 NONE 1STOPBIT 8DATABITS max-connections=1
-$ ser2net -p localhost,64001 -n -c ser2net_ttyO1_tcp_single.conf
+$ ser2net -p localhost,64001 -n -c ser2net_ttyO1.conf
 ```
 
 ### Relay Serial to TCP Server with Multi-Connection
 
 ```
-$ cat ser2net_ttyO1_tcp_multi.conf
+$ cat ser2net_ttyO1.conf
 ipv4,tcp,4001:raw:0:/dev/ttyO1:115200 NONE 1STOPBIT 8DATABITS max-connections=10
-$ ser2net -p localhost,64001 -n -c ser2net_ttyO1_tcp_multi.conf
+$ ser2net -p localhost,64001 -n -c ser2net_ttyO1.conf
+```
+
+### systemd service for Relay Serial to TCP Server
+
+```
+$ cd /lib/systemd/system
+$ sudo vi ttyO1.service
+[Unit]
+Description=Relay Serial /dev/ttyO1 to TCP Server
+After=syslog.target
+
+[Service]
+ExecStart=/usr/local/sbin/ser2net -n -c ser2net_ttyO1.conf
+
+[Install]
+WantedBy=multi-user.target
+Alias=ttyO1.service
+
+$ sudo systemctl enable ttyO1.service
+$ sudo systemctl start ttyO1.service
 ```
 
 ### TCP Client example @ Host

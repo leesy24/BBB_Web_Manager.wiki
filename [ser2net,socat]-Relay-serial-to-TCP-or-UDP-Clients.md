@@ -1,6 +1,6 @@
 ## Relay Serial to TCP Client @ Target
 
-### First, Relay Serial to UDP Server by ser2net
+### First, Relay Serial to UDP Server for localhost only by ser2net
 
 ```
 $ cat ser2net_ttyO1.conf
@@ -8,13 +8,13 @@ ipv4,udp,4001:raw:0:/dev/ttyO1:115200 NONE 1STOPBIT 8DATABITS max-connections=10
 $ ser2net -p localhost,64001 -n -c ser2net_ttyO1.conf
 ```
 
-### Second, Relay UDP Client to TCP Client by socat
+### Second, Relay UDP Client(for localhost) to TCP Client by socat
 
 ```
 $ while :; do socat UDP:localhost:4001 TCP:10.0.10.2:4001,forever; sleep 0; done
 ```
 
-### Config systemd service for Relay Serial to UDP Server
+### Config systemd service for Relay Serial to UDP Server for localhost only
 
 ```
 $ cd /lib/systemd/system
@@ -52,7 +52,7 @@ $ stty echo icanon
 
 ## Relay Serial to UDP Client @ Target
 
-### First, Relay Serial to TCP Server by ser2net
+### First, Relay Serial to TCP Server for localhost only by ser2net
 
 ```
 $ cat ser2net_ttyO1.conf
@@ -60,13 +60,13 @@ ipv4,tcp,4001:raw:0:/dev/ttyO1:115200 NONE 1STOPBIT 8DATABITS max-connections=10
 $ ser2net -p localhost,64001 -n -c ser2net_ttyO1.conf
 ```
 
-### Second, Relay TCP Client to UDP Client by socat
+### Second, Relay TCP Client(for localhost) to UDP Client by socat
 
 ```
 $ while :; do socat TCP:localhost:4001 UDP:10.0.10.2:4001; sleep 0; done
 ```
 
-### Config systemd service for Relay Serial to TCP Server
+### Config systemd service for Relay Serial to TCP Server for localhost only
 
 ```
 $ cd /lib/systemd/system

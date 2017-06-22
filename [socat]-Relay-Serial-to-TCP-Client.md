@@ -18,7 +18,8 @@ $ cd /lib/systemd/system
 $ sudo vi ttyO1_tcp-client.service
 [Unit]
 Description=Relay Serial /dev/ttyO1 to TCP Client
-After=network.target
+#After=network.target
+After=syslog.target
 StartLimitIntervalSec=0
 
 [Service]
@@ -30,6 +31,7 @@ Restart=always
 
 [Install]
 WantedBy=multi-user.target
+Alias=ttyO01.service
 $ sudo systemctl enable ttyO1_tcp-client.service
 $ sudo systemctl start ttyO1_tcp-client.service
 ```

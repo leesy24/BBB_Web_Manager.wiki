@@ -17,19 +17,19 @@ $ cd /lib/systemd/system
 $ sudo vi ttyO1_udp-client.service
 [Unit]
 Description=Relay Serial /dev/ttyO1 to UDP Client
-After=network.target
+#After=network.target
+After=syslog.target
 StartLimitIntervalSec=0
 
 [Service]
-Type=simple
 ExecStart=/usr/bin/socat /dev/ttyO1,b115200,raw,echo=0,icanon=0 UDP:10.0.10.2:4001
 KillMode=mixed
 RestartSec=1
 Restart=always
 
-
 [Install]
 WantedBy=multi-user.target
+Alias=ttyO01.service
 $ sudo systemctl enable ttyO1_udp-client.service
 $ sudo systemctl start ttyO1_udp-client.service
 ```

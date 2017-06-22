@@ -28,7 +28,6 @@ KillMode=mixed
 RestartSec=1
 Restart=always
 
-
 [Install]
 WantedBy=multi-user.target
 Alias=ttyO01.service

@@ -29,7 +29,7 @@ Restart=always
 
 [Install]
 WantedBy=multi-user.target
-Alias=ttyO01.service
+Alias=ttyO1.service
 $ sudo systemctl enable ttyO1_udp-client.service
 $ sudo systemctl start ttyO1_udp-client.service
 ```

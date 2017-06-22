@@ -8,7 +8,7 @@ ipv4,udp,4001:raw:0:/dev/ttyO1:115200 NONE 1STOPBIT 8DATABITS max-connections=10
 $ ser2net -p localhost,64001 -n -c ser2net_ttyO1.conf
 ```
 
-### Second, Relay UDP Client(for localhost) to TCP Client by socat
+### Second, Relay UDP Client(for localhost) to TCP Client for remote host by socat
 
 ```
 $ while :; do socat UDP:localhost:4001 TCP:10.0.10.2:4001,forever; sleep 0; done
@@ -60,7 +60,7 @@ ipv4,tcp,4001:raw:0:/dev/ttyO1:115200 NONE 1STOPBIT 8DATABITS max-connections=10
 $ ser2net -p localhost,64001 -n -c ser2net_ttyO1.conf
 ```
 
-### Second, Relay TCP Client(for localhost) to UDP Client by socat
+### Second, Relay TCP Client(for localhost) to UDP Client for remote host by socat
 
 ```
 $ while :; do socat TCP:localhost:4001 UDP:10.0.10.2:4001; sleep 0; done

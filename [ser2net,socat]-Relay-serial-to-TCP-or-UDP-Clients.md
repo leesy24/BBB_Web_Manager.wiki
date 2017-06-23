@@ -34,6 +34,59 @@ $ sudo systemctl enable ttyO1.service
 $ sudo systemctl start ttyO1.service
 ```
 
+### Config systemd service for Relay UDP Client(for localhost) to TCP Client for remote host
+```
+$ cd /lib/systemd/system
+$ sudo vi ttyO1.service
+[Unit]
+Description=Relay UDP Client(for localhost) to TCP Client
+#After=network.target
+After=syslog.target
+StartLimitIntervalSec=0
+
+[Service]
+ExecStart=/usr/bin/socat UDP:localhost:4001 TCP:10.0.10.2:4001,forever
+KillMode=mixed
+RestartSec=1
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
+Alias=ttyO1.service
+
+$ sudo systemctl enable ttyO1.service
+$ sudo systemctl start ttyO1.service
+```
+or
+```
+$ cd /etc
+$ sudo vi ttyO1.sh
+#! /bin/sh
+/usr/bin/socat UDP:localhost:4001 TCP:10.0.10.2:4001,forever
+exit $?
+
+$ cd /lib/systemd/system
+$ sudo vi ttyO1.service
+[Unit]
+Description=Relay UDP Client(for localhost) to TCP Client
+#After=network.target
+After=syslog.target
+StartLimitIntervalSec=0
+
+[Service]
+ExecStart=/etc/ttyO1.sh
+KillMode=mixed
+RestartSec=1
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
+Alias=ttyO1.service
+
+$ sudo systemctl enable ttyO1.service
+$ sudo systemctl start ttyO1.service
+```
+
 ### TCP Server example @ Host(10.0.10.2)
 
 ```

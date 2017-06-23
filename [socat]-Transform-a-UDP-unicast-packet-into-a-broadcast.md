@@ -6,5 +6,5 @@ socat -u -T1 UDP-LISTEN:1025,fork UDP-DATAGRAM:127.255.255.255:1025,broadcast
 ```
 or
 ```
-socat -u UDP-RECV:1025 UDP-DATAGRAM:255.255.255.255:1025,broadcast
+socat -u UDP-RECV:1025 UDP-DATAGRAM:127.255.255.255:1025,broadcast
 ```

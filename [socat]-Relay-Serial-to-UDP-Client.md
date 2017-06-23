@@ -37,7 +37,7 @@ or
 $ cd /etc
 $ sudo vi ttyO1.sh
 #! /bin/sh
-/usr/bin/socat /dev/ttyO1,b115200,cs8,parenb=0,cstopb=0,raw,echo=0,icanon=0 UDP:10.0.10.2:4000
+/usr/bin/socat /dev/ttyO1,b115200,cs8,parenb=0,cstopb=0,raw,echo=0,icanon=0 UDP:10.0.10.2:4001
 exit $?
 
 $ cd /lib/systemd/system

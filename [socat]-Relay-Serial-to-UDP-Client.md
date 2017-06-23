@@ -14,7 +14,7 @@ $ while :; do socat /dev/ttyO2,b115200,raw,echo=0,icanon=0 UDP:10.0.10.2:4001; s
 
 ```
 $ cd /lib/systemd/system
-$ sudo vi ttyO1_udp-client.service
+$ sudo vi ttyO1.service
 [Unit]
 Description=Relay Serial /dev/ttyO1 to UDP Client
 #After=network.target
@@ -30,8 +30,8 @@ Restart=always
 [Install]
 WantedBy=multi-user.target
 Alias=ttyO1.service
-$ sudo systemctl enable ttyO1_udp-client.service
-$ sudo systemctl start ttyO1_udp-client.service
+$ sudo systemctl enable ttyO1.service
+$ sudo systemctl start ttyO1.service
 ```
 
 ## UDP Server example @ Host(10.0.10.2)

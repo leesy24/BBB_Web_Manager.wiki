@@ -32,8 +32,8 @@ Restart=always
 WantedBy=multi-user.target
 Alias=ttyO1.service
 
-$ sudo systemctl enable ttyO1_tcp-client.service
-$ sudo systemctl start ttyO1_tcp-client.service
+$ sudo systemctl enable ttyO1.service
+$ sudo systemctl start ttyO1.service
 ```
 
 ## TCP Server example @ Host(10.0.10.2)

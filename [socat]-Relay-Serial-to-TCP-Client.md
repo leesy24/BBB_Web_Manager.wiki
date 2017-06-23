@@ -15,7 +15,7 @@ $ while :; do socat /dev/ttyO2,b115200,raw,echo=0,icanon=0 TCP:10.0.10.2:4001,fo
 
 ```
 $ cd /lib/systemd/system
-$ sudo vi ttyO1_tcp-client.service
+$ sudo vi ttyO1.service
 [Unit]
 Description=Relay Serial /dev/ttyO1 to TCP Client
 #After=network.target
@@ -31,6 +31,7 @@ Restart=always
 [Install]
 WantedBy=multi-user.target
 Alias=ttyO1.service
+
 $ sudo systemctl enable ttyO1_tcp-client.service
 $ sudo systemctl start ttyO1_tcp-client.service
 ```

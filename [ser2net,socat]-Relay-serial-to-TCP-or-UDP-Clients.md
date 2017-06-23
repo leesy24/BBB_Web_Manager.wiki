@@ -17,6 +17,10 @@ $ while :; do socat UDP:localhost:4001 TCP:10.0.10.2:4001,forever; sleep 0; done
 ### Config systemd service for Relay Serial to UDP Server for localhost only
 
 ```
+$ cd /etc
+$ sudo vi ser2net_ttyO1.conf
+ipv4,udp,4001:raw:0:/dev/ttyO1:115200 NONE 1STOPBIT 8DATABITS max-connections=10 remaddr=ipv4,udp,localhost,0
+
 $ cd /lib/systemd/system
 $ sudo vi ttyO1.service
 [Unit]
@@ -122,6 +126,10 @@ $ while :; do socat TCP:localhost:4001 UDP:10.0.10.2:4001; sleep 0; done
 ### Config systemd service for Relay Serial to TCP Server for localhost only
 
 ```
+$ cd /etc
+$ sudo vi ser2net_ttyO1.conf
+ipv4,udp,4001:raw:0:/dev/ttyO1:115200 NONE 1STOPBIT 8DATABITS max-connections=10 remaddr=ipv4,tcp,localhost,0
+
 $ cd /lib/systemd/system
 $ sudo vi ttyO1.service
 [Unit]

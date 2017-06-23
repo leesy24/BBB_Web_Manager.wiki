@@ -48,7 +48,7 @@ After=syslog.target
 StartLimitIntervalSec=0
 
 [Service]
-ExecStart=ttyO1.sh
+ExecStart=/etc/ttyO1.sh
 KillMode=mixed
 RestartSec=1
 Restart=always

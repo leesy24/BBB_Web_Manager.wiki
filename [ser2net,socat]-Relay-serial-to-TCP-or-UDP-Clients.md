@@ -128,7 +128,7 @@ $ while :; do socat TCP:localhost:4001 UDP:10.0.10.2:4001; sleep 0; done
 ```
 $ cd /etc
 $ sudo vi ttyO1.conf
-ipv4,udp,4001:raw:0:/dev/ttyO1:115200 NONE 1STOPBIT 8DATABITS max-connections=10 remaddr=ipv4,tcp,localhost,0
+ipv4,tcp,4001:raw:0:/dev/ttyO1:115200 NONE 1STOPBIT 8DATABITS max-connections=10 remaddr=ipv4,tcp,localhost,0
 
 $ cd /lib/systemd/system
 $ sudo vi ttyO1.service

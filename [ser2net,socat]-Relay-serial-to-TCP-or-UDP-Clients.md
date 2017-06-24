@@ -41,7 +41,7 @@ $ sudo systemctl start ttyO1.service
 ### Config systemd service for Relay UDP Client(for localhost) to TCP Client for remote host
 ```
 $ cd /lib/systemd/system
-$ sudo vi ttyO1.service
+$ sudo vi UDPC_TCPC.service
 [Unit]
 Description=Relay UDP Client(for localhost) to TCP Client
 #After=network.target
@@ -56,10 +56,10 @@ Restart=always
 
 [Install]
 WantedBy=multi-user.target
-Alias=ttyO1.service
+Alias=UDPC_TCPC.service
 
-$ sudo systemctl enable ttyO1.service
-$ sudo systemctl start ttyO1.service
+$ sudo systemctl enable UDPC_TCPC.service
+$ sudo systemctl start UDPC_TCPC.service
 ```
 or
 ```
@@ -150,7 +150,7 @@ $ sudo systemctl start ttyO1.service
 ### Config systemd service for Relay TCP Client(for localhost) to UDP Client for remote host
 ```
 $ cd /lib/systemd/system
-$ sudo vi ttyO1.service
+$ sudo vi TCPC_UDPC.service
 [Unit]
 Description=Relay TCP Client(for localhost) to UDP Client
 #After=network.target
@@ -165,21 +165,21 @@ Restart=always
 
 [Install]
 WantedBy=multi-user.target
-Alias=ttyO1.service
+Alias=TCPC_UDPC.service
 
-$ sudo systemctl enable ttyO1.service
-$ sudo systemctl start ttyO1.service
+$ sudo systemctl enable TCPC_UDPC.service
+$ sudo systemctl start TCPC_UDPC.service
 ```
 or
 ```
 $ cd /etc
-$ sudo vi ttyO1.sh
+$ sudo vi TCPC_UDPC.sh
 #! /bin/sh
 /usr/bin/socat TCP:localhost:4001 UDP:10.0.10.2:4001
 exit $?
 
 $ cd /lib/systemd/system
-$ sudo vi ttyO1.service
+$ sudo vi TCPC_UDPC.service
 [Unit]
 Description=Relay TCP Client(for localhost) to UDP Client
 #After=network.target
@@ -187,17 +187,17 @@ After=syslog.target
 StartLimitIntervalSec=0
 
 [Service]
-ExecStart=/etc/ttyO1.sh
+ExecStart=/etc/TCPC_UDPC.sh
 KillMode=mixed
 RestartSec=1
 Restart=always
 
 [Install]
 WantedBy=multi-user.target
-Alias=ttyO1.service
+Alias=TCPC_UDPC.service
 
-$ sudo systemctl enable ttyO1.service
-$ sudo systemctl start ttyO1.service
+$ sudo systemctl enable TCPC_UDPC.service
+$ sudo systemctl start TCPC_UDPC.service
 ```
 
 ### UDP Server example @ Host(10.0.10.2)

@@ -43,7 +43,7 @@ $ sudo systemctl start ttyO1.service
 $ cd /lib/systemd/system
 $ sudo vi ttyO1_sub.service
 [Unit]
-Description=Relay UDP Client(for localhost) to TCP Client
+Description=Sub service for /dev/ttyO1, Relay UDP Client(for localhost) to TCP Client
 #After=network.target
 After=syslog.target
 StartLimitIntervalSec=0
@@ -72,7 +72,7 @@ exit $?
 $ cd /lib/systemd/system
 $ sudo vi ttyO1_sub.service
 [Unit]
-Description=Relay UDP Client(for localhost) to TCP Client
+Description=Sub service for /dev/ttyO1, Relay UDP Client(for localhost) to TCP Client
 #After=network.target
 After=syslog.target
 StartLimitIntervalSec=0
@@ -152,7 +152,7 @@ $ sudo systemctl start ttyO1.service
 $ cd /lib/systemd/system
 $ sudo vi ttyO1_sub.service
 [Unit]
-Description=Relay TCP Client(for localhost) to UDP Client
+Description=Sub service for /dev/ttyO1, Relay TCP Client(for localhost) to UDP Client
 #After=network.target
 After=syslog.target
 StartLimitIntervalSec=0
@@ -181,7 +181,7 @@ exit $?
 $ cd /lib/systemd/system
 $ sudo vi ttyO1_sub.service
 [Unit]
-Description=Relay TCP Client(for localhost) to UDP Client
+Description=Sub service for /dev/ttyO1, Relay TCP Client(for localhost) to UDP Client
 #After=network.target
 After=syslog.target
 StartLimitIntervalSec=0

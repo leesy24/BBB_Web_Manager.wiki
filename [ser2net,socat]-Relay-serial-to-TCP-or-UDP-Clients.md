@@ -3,9 +3,9 @@
 ### First, Relay Serial to UDP Server for localhost only by ser2net
 
 ```
-$ cat ser2net_ttyO1.conf
+$ cat ttyO1.conf
 ipv4,udp,4001:raw:0:/dev/ttyO1:115200 NONE 1STOPBIT 8DATABITS max-connections=10 remaddr=ipv4,udp,localhost,0
-$ ser2net -p localhost,64001 -n -c ser2net_ttyO1.conf
+$ ser2net -p localhost,64001 -n -c ttyO1.conf
 ```
 
 ### Second, Relay UDP Client(for localhost) to TCP Client for remote host by socat
@@ -18,7 +18,7 @@ $ while :; do socat UDP:localhost:4001 TCP:10.0.10.2:4001,forever; sleep 0; done
 
 ```
 $ cd /etc
-$ sudo vi ser2net_ttyO1.conf
+$ sudo vi ttyO1.conf
 ipv4,udp,4001:raw:0:/dev/ttyO1:115200 NONE 1STOPBIT 8DATABITS max-connections=10 remaddr=ipv4,udp,localhost,0
 
 $ cd /lib/systemd/system
@@ -28,7 +28,7 @@ Description=Relay Serial /dev/ttyO1 to UDP Server for localhost
 After=syslog.target
 
 [Service]
-ExecStart=/usr/local/sbin/ser2net -p localhost,64001 -n -c /etc/ser2net_ttyO1.conf
+ExecStart=/usr/local/sbin/ser2net -p localhost,64001 -n -c /etc/ttyO1.conf
 
 [Install]
 WantedBy=multi-user.target
@@ -41,7 +41,7 @@ $ sudo systemctl start ttyO1.service
 ### Config systemd service for Relay UDP Client(for localhost) to TCP Client for remote host
 ```
 $ cd /lib/systemd/system
-$ sudo vi UDPC_TCPC.service
+$ sudo vi ttyO1_sub.service
 [Unit]
 Description=Relay UDP Client(for localhost) to TCP Client
 #After=network.target
@@ -58,8 +58,8 @@ Restart=always
 WantedBy=multi-user.target
 Alias=UDPC_TCPC.service
 
-$ sudo systemctl enable UDPC_TCPC.service
-$ sudo systemctl start UDPC_TCPC.service
+$ sudo systemctl enable ttyO1_sub.service
+$ sudo systemctl start ttyO1_sub.service
 ```
 or
 ```
@@ -112,9 +112,9 @@ $ stty echo icanon
 ### First, Relay Serial to TCP Server for localhost only by ser2net
 
 ```
-$ cat ser2net_ttyO1.conf
+$ cat ttyO1.conf
 ipv4,tcp,4001:raw:0:/dev/ttyO1:115200 NONE 1STOPBIT 8DATABITS max-connections=10 remaddr=ipv4,tcp,localhost,0
-$ ser2net -p localhost,64001 -n -c ser2net_ttyO1.conf
+$ ser2net -p localhost,64001 -n -c ttyO1.conf
 ```
 
 ### Second, Relay TCP Client(for localhost) to UDP Client for remote host by socat
@@ -127,7 +127,7 @@ $ while :; do socat TCP:localhost:4001 UDP:10.0.10.2:4001; sleep 0; done
 
 ```
 $ cd /etc
-$ sudo vi ser2net_ttyO1.conf
+$ sudo vi ttyO1.conf
 ipv4,udp,4001:raw:0:/dev/ttyO1:115200 NONE 1STOPBIT 8DATABITS max-connections=10 remaddr=ipv4,tcp,localhost,0
 
 $ cd /lib/systemd/system
@@ -137,7 +137,7 @@ Description=Relay Serial /dev/ttyO1 to TCP Server for localhost
 After=syslog.target
 
 [Service]
-ExecStart=/usr/local/sbin/ser2net -p localhost,64001 -n -c /etc/ser2net_ttyO1.conf
+ExecStart=/usr/local/sbin/ser2net -p localhost,64001 -n -c /etc/ttyO1.conf
 
 [Install]
 WantedBy=multi-user.target
@@ -150,7 +150,7 @@ $ sudo systemctl start ttyO1.service
 ### Config systemd service for Relay TCP Client(for localhost) to UDP Client for remote host
 ```
 $ cd /lib/systemd/system
-$ sudo vi TCPC_UDPC.service
+$ sudo vi ttyO1_sub.service
 [Unit]
 Description=Relay TCP Client(for localhost) to UDP Client
 #After=network.target
@@ -165,7 +165,7 @@ Restart=always
 
 [Install]
 WantedBy=multi-user.target
-Alias=TCPC_UDPC.service
+Alias=ttyO1_sub.service
 
 $ sudo systemctl enable TCPC_UDPC.service
 $ sudo systemctl start TCPC_UDPC.service
@@ -173,13 +173,13 @@ $ sudo systemctl start TCPC_UDPC.service
 or
 ```
 $ cd /etc
-$ sudo vi TCPC_UDPC.sh
+$ sudo vi ttyO1_sub.sh
 #! /bin/sh
 /usr/bin/socat TCP:localhost:4001 UDP:10.0.10.2:4001
 exit $?
 
 $ cd /lib/systemd/system
-$ sudo vi TCPC_UDPC.service
+$ sudo vi ttyO1_sub.service
 [Unit]
 Description=Relay TCP Client(for localhost) to UDP Client
 #After=network.target
@@ -187,17 +187,17 @@ After=syslog.target
 StartLimitIntervalSec=0
 
 [Service]
-ExecStart=/etc/TCPC_UDPC.sh
+ExecStart=/etc/ttyO1_sub.sh
 KillMode=mixed
 RestartSec=1
 Restart=always
 
 [Install]
 WantedBy=multi-user.target
-Alias=TCPC_UDPC.service
+Alias=ttyO1_sub.service
 
-$ sudo systemctl enable TCPC_UDPC.service
-$ sudo systemctl start TCPC_UDPC.service
+$ sudo systemctl enable ttyO1_sub.service
+$ sudo systemctl start ttyO1_sub.service
 ```
 
 ### UDP Server example @ Host(10.0.10.2)

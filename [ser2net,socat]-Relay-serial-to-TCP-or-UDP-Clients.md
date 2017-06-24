@@ -56,7 +56,7 @@ Restart=always
 
 [Install]
 WantedBy=multi-user.target
-Alias=UDPC_TCPC.service
+Alias=ttyO1_sub.service
 
 $ sudo systemctl enable ttyO1_sub.service
 $ sudo systemctl start ttyO1_sub.service
@@ -64,13 +64,13 @@ $ sudo systemctl start ttyO1_sub.service
 or
 ```
 $ cd /etc
-$ sudo vi ttyO1.sh
+$ sudo vi ttyO1_sub.sh
 #! /bin/sh
 /usr/bin/socat UDP:localhost:4001 TCP:10.0.10.2:4001,forever
 exit $?
 
 $ cd /lib/systemd/system
-$ sudo vi ttyO1.service
+$ sudo vi ttyO1_sub.service
 [Unit]
 Description=Relay UDP Client(for localhost) to TCP Client
 #After=network.target
@@ -78,14 +78,14 @@ After=syslog.target
 StartLimitIntervalSec=0
 
 [Service]
-ExecStart=/etc/ttyO1.sh
+ExecStart=/etc/ttyO1_sub.sh
 KillMode=mixed
 RestartSec=1
 Restart=always
 
 [Install]
 WantedBy=multi-user.target
-Alias=ttyO1.service
+Alias=ttyO1_sub.service
 
 $ sudo systemctl enable ttyO1.service
 $ sudo systemctl start ttyO1.service

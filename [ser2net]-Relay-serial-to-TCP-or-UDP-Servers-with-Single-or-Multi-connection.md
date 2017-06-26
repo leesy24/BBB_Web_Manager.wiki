@@ -4,7 +4,7 @@
 
 ```
 $ cat ser2net_ttyO1.conf
-ipv4,tcp,4001:raw:0:/dev/ttyO1:115200 NONE 1STOPBIT 8DATABITS max-connections=1
+ipv4,tcp,4001:raw:0:/dev/ttyO1:115200 NONE 1STOPBIT 8DATABITS
 $ ser2net -p localhost,64001 -n -c ser2net_ttyO1.conf
 ```
 
@@ -21,7 +21,7 @@ $ ser2net -p localhost,64001 -n -c ser2net_ttyO1.conf
 ```
 $ cd /etc
 $ sudo vi ser2net_ttyO1.conf
-ipv4,tcp,4001:raw:0:/dev/ttyO1:115200 NONE 1STOPBIT 8DATABITS max-connections=1
+ipv4,tcp,4001:raw:0:/dev/ttyO1:115200 NONE 1STOPBIT 8DATABITS max-connections=10
 
 $ cd /lib/systemd/system
 $ sudo vi ttyO1.service
@@ -55,7 +55,7 @@ $ socat -,icanon=0,echo=0 TCP:10.0.10.0:4002
 
 ```
 $ cat ser2net_ttyO1.conf
-ipv4,udp,4001:raw:0:/dev/ttyO1:115200 NONE 1STOPBIT 8DATABITS max-connections=1
+ipv4,udp,4001:raw:0:/dev/ttyO1:115200 NONE 1STOPBIT 8DATABITS
 $ ser2net -p localhost,64001 -n -c ser2net_ttyO1.conf
 ```
 

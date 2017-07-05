@@ -4,9 +4,9 @@ http://alvinalexander.com/linux-unix/how-use-scp-without-password-backups-copy
 ```
 user@local_host:~$ ssh-keygen.exe -t rsa
 Generating public/private rsa key pair.
-Enter file in which to save the key (/home/user/.ssh/id_rsa):
-Enter passphrase (empty for no passphrase):
-Enter same passphrase again:
+Enter file in which to save the key (/home/user/.ssh/id_rsa):[ENTER]
+Enter passphrase (empty for no passphrase):[ENTER]
+Enter same passphrase again:[ENTER]
 ...
 user@local_host:~$ scp .ssh/id_rsa.pub user@remote_host:~
 ...

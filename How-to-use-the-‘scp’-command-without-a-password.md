@@ -20,7 +20,7 @@ user@remote_host:~$ mkdir .ssh
 user@remote_host:~$ cp id_rsa.pub .ssh/authorized_keys
 ```
 
-만약 이미 다른 local host를 이용하고 있고 .ssh/authorized_keys가 존재한다면, 아래와 같이 기존 key에 새로운 key를 추가한다.
+만약, 이미 다른 local host를 이용하고 있고 .ssh/authorized_keys가 존재한다면, 아래와 같이 기존 key에 새로운 key를 추가한다.
 ```
 user@remote_host:~# cat id_rsa.pub >> .ssh/authorized_keys
 ```

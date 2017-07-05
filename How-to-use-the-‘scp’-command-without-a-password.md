@@ -20,6 +20,11 @@ user@remote_host:~$ mkdir .ssh
 user@remote_host:~$ cp id_rsa.pub .ssh/authorized_keys
 ```
 
+만약 이미 다른 local host를 이용하고 있고 .ssh/authorized_keys가 존재한다면, 아래와 같이 기존 key에 새로운 key를 추가한다.
+```
+user@remote_host:~# cat id_rsa.pub >> .ssh/authorized_keys
+```
+
 설정이 완료 되었고 이제 local host에서 아래와 같이 password 없이 동작하는지 확인한다.
 ```
 user@local_host:~$ scp .ssh/id_rsa.pub user@remote_host:~

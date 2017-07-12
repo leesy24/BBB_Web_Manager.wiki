@@ -158,17 +158,17 @@ https://github.com/nicupavel/emlog
 
    #### 8.2 Copy the module to a suitable folder in 
 
-   '''bash
+   ```bash
    /lib/modules/`uname -r`/kernel/drivers
-   '''
+   ```
 
    .
 
    In my case this was 
 
-   '''bash
+   ```bash
    /lib/modules/\`uname -r\`/kernel/drivers/pci
-   '''
+   ```
 
    .
    This will place the module in modprobe's database. I don't know if this can be a link.

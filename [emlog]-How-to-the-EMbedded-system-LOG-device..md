@@ -7,8 +7,8 @@ https://github.com/nicupavel/emlog
 
 ### 2. Ready Linux kernel header
 ```bash
-~$ uname -a
-Linux beaglebone 4.4.54-ti-r93 #1 SMP Fri Mar 17 13:08:22 UTC 2017 armv7l GNU/Linux
+~$ uname -r
+4.4.54-ti-r93
 ~$ sudo apt-get install linux-headers-4.4.54-ti-r93
 ...
 ```

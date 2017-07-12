@@ -1,24 +1,28 @@
 https://github.com/nicupavel/emlog
 
 ### 1. Get source code
-```
+```bash
 ~$ git clone https://github.com/nicupavel/emlog.git
 ```
 
 ### 2. Ready Linux kernel header
-```
+```bash
 ~$ uname -a
-~$ sudo apt-get install linux-header-xxx
+Linux beaglebone 4.4.54-ti-r93 #1 SMP Fri Mar 17 13:08:22 UTC 2017 armv7l GNU/Linux
+~$ sudo apt-get install linux-headers-4.4.54-ti-r93
+...
 ```
 
 ### 3. Build and install emlog
-```
+```bash
 ~$ make
+...
 ~$ sudo make install
+...
 ```
 
 ### 4. Load the emlog module into the kernel
-```
+```bash
 ~$ insmod emlog.ko
 ```
 

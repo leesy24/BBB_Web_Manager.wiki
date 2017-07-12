@@ -22,9 +22,26 @@ https://github.com/nicupavel/emlog
 ```
 
 ### 4. Load the emlog module into the kernel
-```bash
-~$ sudo insmod emlog.ko
-```
+
+   If you chose to use emlog directly from the current directly, insert
+   the module into the kernel using the `insmod` command
+   ```bash
+   ~$ insmod emlog.ko
+   ```
+
+   Otherwise, `modprobe` should work after 'depmod':
+   ```bash
+   ~$ sudo depmod -a
+   ~$ sduo modprobe emlog
+   ```
+
+   If successful, a message similar to
+   ```
+   emlog:emlog_init: version 0.60 running, major is 251, MINOR is 1.
+   ```
+   should show up in your kernel log (type `dmesg` to see it).
+   You can also verify that the module has been inserted by
+   typing `lsmod` or `cat /proc/modules`.
 
 ### 5. Create device files for emlog
 
@@ -42,18 +59,18 @@ https://github.com/nicupavel/emlog
    Create a log file with a 8k buffer with file permissions 0660
 
    ```bash
-   mkemlog /tmp/testlog
+   ~$ mkemlog /tmp/testlog
    ```
 
    Create a log file with a 17k buffer with file permissions 0660
 
    ```bash
-   mkemlog /tmp/testlog 17
+   ~$ mkemlog /tmp/testlog 17
    ```
 
    Create a log file with a 12k buffer with file permissions 0644
    ```bash
-   mkemlog /tmp/testlog_12k 12 0644
+   ~$ mkemlog /tmp/testlog_12k 12 0644
    ```
    The mkemlog requires the `/dev/emlog` file to be created.
 
@@ -65,17 +82,17 @@ https://github.com/nicupavel/emlog
    You need to know two numbers: the major and the minor.
    You can find the major number by either of the following methods:
    ```bash
-   ls -l /dev/emlog
-   grep emlog /proc/devices
+   ~$ ls -l /dev/emlog
+   ~$ grep emlog /proc/devices
    (source /sys/class/emlog/emlog/uevent ; echo "$MAJOR")
-   dmesg | grep emlog
+   ~$ dmesg | grep emlog
    ```
    The minor number is used to indicate the *size* of the ring
    buffer for that device file, specified as the the number of
    kilobytes (e.g., 1024 bytes).  For example, to create an 8K buffer
    called 'testlog':
    ```bash
-   mknod /tmp/testlog c 251 8
+   ~$ mknod /tmp/testlog c 251 8
    ```
 
    You can create as many devices as you like.  Internally, emlog uses
@@ -88,7 +105,7 @@ https://github.com/nicupavel/emlog
    Once the device file has been created, simply write to your device
    file as you would any normal named pipe, e.g.
    ```bash
-   echo hello > /tmp/testlog
+   ~$ echo hello > /tmp/testlog
    ```
 
    Writes to the log will never block because the buffer never runs
@@ -98,7 +115,7 @@ https://github.com/nicupavel/emlog
    default, reads block, just like `tail -f`, waiting for new log
    data.  For example:
    ```bash
-   cat /tmp/testlog
+   ~$ cat /tmp/testlog
    hello  [we immediately see the hello that we wrote in the previous step]
    _      [... and here's the cursor.  the 'cat' process is now
            blocked, waiting for new input.  New data will be displayed

@@ -152,7 +152,7 @@ https://github.com/nicupavel/emlog
 
 ### 8. How to install emlog kernel module loaded on boot?
 
-   As sudo:
+   As `sudo`:
 
    1) Edit the `/etc/modules` file and add the name of the module (without the .ko extension) on its own line. On boot he kernel will try to load all the modules named in this file.
 

@@ -156,7 +156,7 @@ https://github.com/nicupavel/emlog
 
    #### 8.1 Edit the `/etc/modules` file and add the name of the module (without the .ko extension) on its own line. On boot he kernel will try to load all the modules named in this file.
 
-   #### 8.2 Copy the module to a suitable folder in `/lib/modules/\`uname -r\`/kernel/drivers`. In my case this was `/lib/modules/\`uname -r\`/kernel/drivers/pci`. This will place the module in modprobe's database. I don't know if this can be a link.
+   #### 8.2 Copy the module to a suitable folder in `/lib/modules/`uname -r`/kernel/drivers'. In my case this was `/lib/modules/\`uname -r\`/kernel/drivers/pci`. This will place the module in modprobe's database. I don't know if this can be a link.
 
    #### 8.3 Run `depmod`. This will find all the dependencies of your module.
 

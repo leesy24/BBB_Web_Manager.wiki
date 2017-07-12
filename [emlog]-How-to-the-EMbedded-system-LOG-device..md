@@ -1,20 +1,118 @@
 https://github.com/nicupavel/emlog
 
-1. Get source code
+### 1. Get source code
 ```
 ~$ git clone https://github.com/nicupavel/emlog.git
 ```
 
-2. Ready Linux kernel header
+### 2. Ready Linux kernel header
 ```
 ~$ uname -a
 ~$ sudo apt-get install linux-header-xxx
 ```
 
-3. Build and install emlog
+### 3. Build and install emlog
 ```
 ~$ make
 ~$ sudo make install
 ```
 
-4. 
+### 4. Load the emlog module into the kernel
+```
+~$ insmod emlog.ko
+```
+
+### 5. Create device files for emlog
+
+   By default, a device file `/dev/emlog` is created (if you have devtmpfs
+   mounted onto `/dev` and/or have udev running) with a minimal allocated buffer.
+   It's ready to be written to/read from.
+
+   If you need more devices/buffers, you should can use the `mkemlog` program
+   to create device files that your processes can write to.
+
+   Usage `mkemlog <logdevname> [size_in_kilobytes] [mode]`
+
+#### 5.1: Examples usage mkemlog
+
+   Create a log file with a 8k buffer with file permissions 0660
+
+   ```bash
+   mkemlog /tmp/testlog
+   ```
+
+   Create a log file with a 17k buffer with file permissions 0660
+
+   ```bash
+   mkemlog /tmp/testlog 17
+   ```
+
+   Create a log file with a 12k buffer with file permissions 0644
+   ```bash
+   mkemlog /tmp/testlog_12k 12 0644
+   ```
+   The mkemlog requires the `/dev/emlog` file to be created.
+
+#### 5.2: Manually Creating emlogs
+
+   If you do not have devtmpfs mounted onto `/dev` and/or have udev running,
+   Then you can manually create emlogs using `mknod` to create device
+   files that your processes can write to.
+   You need to know two numbers: the major and the minor.
+   You can find the major number by either of the following methods:
+   ```bash
+   ls -l /dev/emlog
+   grep emlog /proc/devices
+   (source /sys/class/emlog/emlog/uevent ; echo "$MAJOR")
+   dmesg | grep emlog
+   ```
+   The minor number is used to indicate the *size* of the ring
+   buffer for that device file, specified as the the number of
+   kilobytes (e.g., 1024 bytes).  For example, to create an 8K buffer
+   called 'testlog':
+   ```bash
+   mknod /tmp/testlog c 251 8
+   ```
+
+   You can create as many devices as you like.  Internally, emlog uses
+   the file's inode and device numbers to identify the buffer to which
+   the file refers. Note, that internal buffer size is currently limited to 128K.
+
+
+### 6: Write to and read from your new device file
+
+   Once the device file has been created, simply write to your device
+   file as you would any normal named pipe, e.g.
+   ```bash
+   echo hello > /tmp/testlog
+   ```
+
+   Writes to the log will never block because the buffer never runs
+   out of space; old data is simply overwritten by new data.
+
+   You can read from the log in the normal way, e.g. using cat.  By
+   default, reads block, just like `tail -f`, waiting for new log
+   data.  For example:
+   ```bash
+   cat /tmp/testlog
+   hello  [we immediately see the hello that we wrote in the previous step]
+   _      [... and here's the cursor.  the 'cat' process is now
+           blocked, waiting for new input.  New data will be displayed
+           as it is written to the device by other processes.]
+   ^C     [use control-c, for example, to stop reading.]
+   ```
+
+   As of version 0.40, emlog's buffers can be read and/or monitored
+   by multiple concurrent readers correctly.  Data written to an
+   emlog device will not disappear until it is overwritten by newer
+   data, or the emlog module is removed.  (In versions 0.30 and
+   earlier, data was removed from the buffer the first time it was
+   read.)
+
+
+### 7: Remove emlog when you're done
+
+   Type `rmmod emlog` or `modprobe -r emlog` to remove the emlog kernel
+   module and free all associated buffers.  This won't work until all emlog
+   device files are closed.
+

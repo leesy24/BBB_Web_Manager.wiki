@@ -1,23 +1,38 @@
 https://github.com/nicupavel/emlog
 
 ### 1. Get source code
-```bash
-~$ git clone https://github.com/nicupavel/emlog.git
-```
+
+   ```bash
+   ~$ git clone https://github.com/nicupavel/emlog.git
+   ```
 
 ### 2. Ready Linux kernel header
-```bash
-~$ sudo apt-get install linux-headers-`uname -r`
-...
-```
 
-### 3. Build and install emlog
-```bash
-~$ make
-...
-~$ sudo make install
-...
-```
+   ```bash
+   ~$ sudo apt-get install linux-headers-`uname -r`
+   ...
+   ```
+
+### 3. Configure, compile, and install emlog
+
+   If you want to compile emlog for use with the currently running kernel,
+   simply run
+   ```bash
+   make
+   ```
+
+   Otherwise, you have to set either KVER (for linux kernel sources,
+   located in `/lib/modules/<KVER>/build`) or KDIR (for any other path):
+   ```bash
+   make KDIR=/usr/src/linux
+   ```
+
+   Two files should be generated: the kernel module itself (`emlog.ko`),
+   and the `nbcat` utility that will be described later.
+   You can use them directly from the current directory or you can install them via
+   ```bash
+   make install
+   ```
 
 ### 4. Load the emlog module into the kernel
 

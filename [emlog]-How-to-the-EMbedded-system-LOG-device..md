@@ -150,3 +150,10 @@ https://github.com/nicupavel/emlog
    module and free all associated buffers.  This won't work until all emlog
    device files are closed.
 
+### 8. How to install emlog kernel module loaded on boot?
+
+As sudo:
+Edit the /etc/modules file and add the name of the module (without the .ko extension) on its own line. On boot he kernel will try to load all the modules named in this file.
+Copy the module to a suitable folder in /lib/modules/`uname -r`/kernel/drivers. In my case this was /lib/modules/`uname -r`/kernel/drivers/pci. This will place the module in modprobe's database. I don't know if this can be a link.
+Run depmod. This will find all the dependencies of your module.
+At this point, I rebooted and then ran lsmod | grep module-name to confirm that the module was loaded at boot.

@@ -23,7 +23,7 @@ Linux beaglebone 4.4.54-ti-r93 #1 SMP Fri Mar 17 13:08:22 UTC 2017 armv7l GNU/Li
 
 ### 4. Load the emlog module into the kernel
 ```bash
-~$ insmod emlog.ko
+~$ sudo insmod emlog.ko
 ```
 
 ### 5. Create device files for emlog

@@ -29,10 +29,10 @@ https://github.com/nicupavel/emlog
    ~$ insmod emlog.ko
    ```
 
-   Otherwise, `modprobe` should work after 'depmod':
+   Otherwise, `modprobe` should work after `depmod`:
    ```bash
    ~$ sudo depmod -a
-   ~$ sduo modprobe emlog
+   ~$ sudo modprobe emlog
    ```
 
    If successful, a message similar to

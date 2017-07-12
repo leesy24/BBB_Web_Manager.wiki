@@ -18,20 +18,20 @@ https://github.com/nicupavel/emlog
    If you want to compile emlog for use with the currently running kernel,
    simply run
    ```bash
-   make
+   ~$ make
    ```
 
    Otherwise, you have to set either KVER (for linux kernel sources,
    located in `/lib/modules/<KVER>/build`) or KDIR (for any other path):
    ```bash
-   make KDIR=/usr/src/linux
+   ~$ make KDIR=/usr/src/linux
    ```
 
    Two files should be generated: the kernel module itself (`emlog.ko`),
    and the `nbcat` utility that will be described later.
    You can use them directly from the current directory or you can install them via
    ```bash
-   make install
+   ~$ make install
    ```
 
 ### 4. Load the emlog module into the kernel

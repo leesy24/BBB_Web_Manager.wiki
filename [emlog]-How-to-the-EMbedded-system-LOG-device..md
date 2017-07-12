@@ -33,7 +33,7 @@ https://github.com/nicupavel/emlog
 
    Usage `mkemlog <logdevname> [size_in_kilobytes] [mode]`
 
-#### 5.1: Examples usage mkemlog
+#### 5.1 Examples usage mkemlog
 
    Create a log file with a 8k buffer with file permissions 0660
 
@@ -53,7 +53,7 @@ https://github.com/nicupavel/emlog
    ```
    The mkemlog requires the `/dev/emlog` file to be created.
 
-#### 5.2: Manually Creating emlogs
+#### 5.2 Manually Creating emlogs
 
    If you do not have devtmpfs mounted onto `/dev` and/or have udev running,
    Then you can manually create emlogs using `mknod` to create device
@@ -79,7 +79,7 @@ https://github.com/nicupavel/emlog
    the file refers. Note, that internal buffer size is currently limited to 128K.
 
 
-### 6: Write to and read from your new device file
+### 6 Write to and read from your new device file
 
    Once the device file has been created, simply write to your device
    file as you would any normal named pipe, e.g.
@@ -110,7 +110,7 @@ https://github.com/nicupavel/emlog
    read.)
 
 
-### 7: Remove emlog when you're done
+### 7 Remove emlog when you're done
 
    Type `rmmod emlog` or `modprobe -r emlog` to remove the emlog kernel
    module and free all associated buffers.  This won't work until all emlog

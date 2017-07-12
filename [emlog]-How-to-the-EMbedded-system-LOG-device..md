@@ -7,9 +7,7 @@ https://github.com/nicupavel/emlog
 
 ### 2. Ready Linux kernel header
 ```bash
-~$ uname -r
-4.4.54-ti-r93
-~$ sudo apt-get install linux-headers-4.4.54-ti-r93
+~$ sudo apt-get install linux-headers-`uname -r`
 ...
 ```
 

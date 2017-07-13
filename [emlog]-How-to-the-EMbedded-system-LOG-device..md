@@ -103,7 +103,7 @@ https://github.com/nicupavel/emlog
    ```
    or
    ```bash
-   (source /sys/class/emlog/emlog/uevent ; echo "$MAJOR")
+   ~$ (source /sys/class/emlog/emlog/uevent ; echo "$MAJOR")
    ```
    or
    ```bash

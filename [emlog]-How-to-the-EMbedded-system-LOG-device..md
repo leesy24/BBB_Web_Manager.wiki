@@ -96,8 +96,17 @@ https://github.com/nicupavel/emlog
    You can find the major number by either of the following methods:
    ```bash
    ~$ ls -l /dev/emlog
+   ```
+   or
+   ```bash
    ~$ grep emlog /proc/devices
+   ```
+   or
+   ```bash
    (source /sys/class/emlog/emlog/uevent ; echo "$MAJOR")
+   ```
+   or
+   ```bash
    ~$ dmesg | grep emlog
    ```
    The minor number is used to indicate the *size* of the ring

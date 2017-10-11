@@ -58,3 +58,10 @@ drwxrwxrwt  2 root  root   4096 Sep 22 06:03 tmp
 drwxr-xr-x 11 root  root   4096 Sep 22 05:58 usr
 drwxr-xr-x 12 root  root   4096 Sep 22 05:47 var
 ```
+
+Reverse the process
+```
+~ $ sudo umount bbb_rootfs
+~ $ sudo kpartx -d /dev/loop0
+~ $ sudo losetup -d /dev/loop0
+```

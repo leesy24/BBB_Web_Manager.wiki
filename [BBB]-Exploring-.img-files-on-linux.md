@@ -2,11 +2,19 @@ ref.: http://dev.iachieved.it/iachievedit/exploring-img-files-on-linux/
 
 ```
 ~ $ wget https://debian.beagleboard.org/images/bone-debian-9.1-iot-armhf-2017-09-21-4gb.img.xz
-...
+--2017-10-11 16:22:08--  https://debian.beagleboard.org/images/bone-debian-9.1-iot-armhf-2017-09-21-4gb.img.xz
+Resolving debian.beagleboard.org (debian.beagleboard.org)... 52.26.75.20
+Connecting to debian.beagleboard.org (debian.beagleboard.org)|52.26.75.20|:443... connected.
+HTTP request sent, awaiting response... 200 OK
+Length: 456288400 (435M) [application/octet-stream]
+Saving to: `bone-debian-9.1-iot-armhf-2017-09-21-4gb.img.xz'
+
+100%[======================================>] 456,288,400 6.23M/s   in 82s     
+
+2017-10-11 16:23:31 (5.28 MB/s) - `bone-debian-9.1-iot-armhf-2017-09-21-4gb.img.xz' saved [456288400/456288400]
+
 ~ $ xz --decompress bone-debian-9.1-iot-armhf-2017-09-21-4gb.img.xz
-...
 ~ $ sudo losetup -f bone-debian-9.1-iot-armhf-2017-09-21-4gb.img
-...
 ~ $ sudo losetup -a
 /dev/loop0: [0801]:6562910 (/home/leesy/bone-debian-9.1-iot-armhf-2017-09-21-4gb.img)
 ~ $ sudo fdisk -l /dev/loop0
@@ -23,14 +31,10 @@ Disk identifier: 0xc10078a0
 ~ $ sudo kpartx -l /dev/loop0
 loop0p1 : 0 6955008 /dev/loop0 8192
 ~ $ sudo kpartx -a /dev/loop0
-...
 ~ $ sudo file -sL /dev/mapper/loop0p1 
 /dev/mapper/loop0p1: Linux rev 1.0 ext4 filesystem data, UUID=e4c7f8ab-0a5d-41ed-96d9-9b7bb4a74655, volume name "rootfs" (extents) (large files) (huge files)
-...
-~ $ mkdir bbb_rootfs # We will mount the ext4 partition here
-...
+~ $ mkdir bbb_rootfs # We will mount the partition(ext4) here
 ~ $ sudo mount /dev/mapper/loop0p1 bbb_rootfs
-...
 ~ $ ls -al bbb_rootfs/
 total 108
 drwxr-xr-x 21 root  root   4096 Sep 22 06:03 .

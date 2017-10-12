@@ -16,6 +16,7 @@ http://beagleboard.org/project/U-Boot+%28V1%29/
 ### Linux and u-boot sources
 http://beagleboard.org/linux
 
+### Building for BeagleBone
 http://elinux.org/Building_for_BeagleBone
 
 ### Building BBB Kernel

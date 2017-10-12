@@ -25,6 +25,5 @@ https://elinux.org/Building_BBB_Kernel
 ### Running a (ARM EABIhf) Debian distribution at BeagleBoard
 https://elinux.org/BeagleBoardDebian
 
-* Device Tree Compiler
-
+## * Device Tree Compiler
 https://github.com/dgibson/dtc
